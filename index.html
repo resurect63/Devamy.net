@@ -1,25 +1,25 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10110f">
-<meta name="description" content="Devamy — Minecraft plugins, development projects and server experience.">
 <title>Devamy</title>
+<meta name="description" content="46 Minecraft plugins for Paper and Folia, websites, projects and server development by Devamy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
+:root{
   --bg:#10110f;
-  --surface:#191a18;
-  --surface-2:#20211e;
-  --border:#292b25;
-  --text:#f1f1ed;
-  --muted:#92938c;
-  --green:#d8f99b;
-  --green-soft:#b8d77e;
+  --panel:#191a18;
+  --panel2:#20211e;
+  --line:#2a2b27;
+  --text:#f1f0eb;
+  --muted:#a5a69e;
+  --green:#d9ff91;
+  --green2:#c8ed7d;
+  --black:#11120f;
   --serif:"Playfair Display",Georgia,serif;
   --sans:"DM Sans",Arial,sans-serif;
 }
@@ -28,674 +28,586 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 button,input{font:inherit}
 a{color:inherit;text-decoration:none}
-button{cursor:pointer}
-::selection{background:var(--green);color:#151611}
-.site-header{height:86px;border-bottom:1px solid #242520;display:flex;align-items:center;position:sticky;top:0;z-index:50;background:rgba(16,17,15,.94);backdrop-filter:blur(18px)}
-.nav-wrap{width:min(100% - 64px,1320px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:30px}
-.brand{font-family:var(--serif);font-size:35px;letter-spacing:-2px;white-space:nowrap}
-.nav-right{display:flex;align-items:center;gap:35px}
-.nav-links{display:flex;align-items:center;gap:34px}
-.nav-link{height:86px;display:flex;align-items:center;position:relative;color:#b9bab3;font-weight:700;font-size:15px;transition:color .2s}
-.nav-link:hover,.nav-link.active{color:#fff}
-.nav-link.active:after{content:"";position:absolute;bottom:15px;left:-12px;right:-12px;height:3px;background:var(--green)}
-.search-open{border:0;background:none;color:#d7d8d2;font-size:24px;padding:8px;display:grid;place-items:center}
-.mobile-menu{display:none;background:none;color:white;border:0;font-size:25px}
-main{min-height:75vh}
-.page{display:none;animation:pageIn .38s ease both}
+button{color:inherit}
+::selection{background:var(--green);color:#111}
+.skip{position:absolute;left:-9999px;top:10px;background:var(--green);color:#111;padding:12px 18px;z-index:999}
+.skip:focus{left:10px}
+header{height:86px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;position:sticky;top:0;background:rgba(16,17,15,.91);backdrop-filter:blur(18px);z-index:50}
+.brand{font:600 34px var(--serif);letter-spacing:-1.8px;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:38px}
+.nav button{background:none;border:0;color:#b9bab4;font-size:16px;font-weight:700;cursor:pointer;padding:31px 0 27px;position:relative;transition:.2s}
+.nav button:hover,.nav button.active{color:var(--text)}
+.nav button.active:after{content:"";position:absolute;left:-15px;right:-15px;bottom:15px;height:3px;background:var(--green)}
+.nav-mark{color:var(--green);font-size:11px;margin-right:8px}
+.header-right{display:flex;align-items:center;gap:18px}
+.search-toggle{border:0;background:none;color:#ddd;font-size:23px;cursor:pointer}
+.mobile-menu{display:none;background:none;border:0;font-size:25px;cursor:pointer}
+.page{display:none;animation:pageIn .4s ease both}
 .page.active{display:block}
-@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.container{width:min(100% - 64px,1180px);margin:auto}
-.hero{padding:125px 0 70px;max-width:900px}
-.hero h1,.page-title{font-family:var(--serif);font-weight:400;letter-spacing:-3px;line-height:1.08}
-.hero h1{font-size:clamp(54px,8vw,94px);margin:0 0 25px}
-.hero-copy{font-size:clamp(17px,2vw,22px);line-height:1.75;color:var(--muted);max-width:790px}
-.hero-copy strong{color:#f2f2ed;font-weight:600}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.btn{padding:14px 22px;border-radius:4px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:13px;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-3px)}
-.btn-primary{background:var(--green);color:#171911}
-.btn-secondary{background:#20211e;color:#efefe9;border:1px solid #30312b}
-.btn-secondary:hover{background:#292b24}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:52px 0 65px}
-.stat{padding:25px 20px;border-right:1px solid var(--border)}
-.stat:first-child{padding-left:0}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.container{width:min(1120px,89%);margin:auto}
+.hero{padding:120px 0 82px;min-height:610px}
+.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:2.3px;text-transform:uppercase;margin-bottom:28px}
+.hero h1,.page-heading{font:500 clamp(54px,8vw,94px)/1.04 var(--serif);letter-spacing:-3px;margin:0;max-width:900px}
+.hero h1 span{color:var(--green)}
+.hero-copy{font-size:clamp(18px,2vw,24px);line-height:1.65;color:var(--muted);max-width:760px;margin:28px 0 35px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);padding:15px 22px;border-radius:4px;font-weight:800;cursor:pointer;transition:.22s}
+.btn.primary{background:var(--green);border-color:var(--green);color:#111}
+.btn.primary:hover{background:#e6ffb7;transform:translateY(-3px)}
+.btn.secondary:hover{border-color:var(--green);color:var(--green);transform:translateY(-3px)}
+.made-line{display:flex;align-items:center;gap:12px;margin-top:45px;color:var(--muted);font-size:14px;font-weight:600}
+.made-line strong{color:var(--text)}
+.made-item{width:35px;height:35px;object-fit:contain;image-rendering:pixelated;transition:opacity .25s,transform .25s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:35px}
+.stat{padding:26px 18px 26px 0;border-right:1px solid var(--line)}
 .stat:last-child{border:0}
-.stat strong{display:block;font-family:var(--serif);font-size:38px;font-weight:400}
+.stat strong{display:block;font:500 38px var(--serif);color:var(--green)}
 .stat span{color:var(--muted);font-size:13px}
-.home-bottom{display:grid;grid-template-columns:1fr 1fr;gap:70px;padding:15px 0 100px}
-.home-bottom h2{font-family:var(--serif);font-size:35px;font-weight:400;margin:0 0 18px}
-.home-bottom p{color:var(--muted);line-height:1.8;margin:0}
-.made-line{display:flex;align-items:center;gap:12px;margin-top:30px;color:#a5a69f;font-size:13px}
-.made-line img{width:35px;height:35px;object-fit:contain;image-rendering:pixelated;transition:opacity .25s,transform .25s}
-.page-intro{padding:105px 0 58px;max-width:850px}
-.page-title{font-size:clamp(54px,7vw,82px);margin:0 0 22px}
-.page-description{font-size:19px;line-height:1.8;color:var(--muted);max-width:780px;margin:0}
-.plugin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:20px 0 35px}
-.plugin-search{width:min(100%,430px);height:52px;background:#1b1c19;border:1px solid #30312b;border-radius:4px;display:flex;align-items:center;padding:0 16px;gap:12px}
-.plugin-search span{color:#a1a29b;font-size:20px}
-.plugin-search input{width:100%;background:none;border:0;outline:0;color:white;font-size:14px}
-.plugin-total{font-size:12px;color:var(--muted);white-space:nowrap}
-.plugin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:100px}
-.plugin-card{border:1px solid var(--border);background:var(--surface);padding:21px;border-radius:4px;min-height:174px;cursor:pointer;transition:transform .22s,border-color .22s,background .22s}
-.plugin-card:hover{transform:translateY(-4px);border-color:#788d50;background:#1d1f19}
-.plugin-card-top{display:flex;align-items:center;gap:15px;margin-bottom:16px}
-.item-icon{width:53px;height:53px;background:#24251f;border-radius:4px;display:grid;place-items:center;flex-shrink:0}
-.item-icon img{width:39px;height:39px;object-fit:contain;image-rendering:pixelated}
-.plugin-card h3{font-family:var(--serif);font-weight:400;font-size:23px;margin:0}
-.plugin-card p{color:#a5a69e;font-size:13px;line-height:1.65;margin:0}
-.plugin-card .view-more{display:block;color:var(--green-soft);font-size:11px;margin-top:15px;font-weight:700;letter-spacing:.5px}
-.empty-state{display:none;color:var(--muted);padding:40px 0 100px}
-.work-intro{padding-bottom:75px}
-.work-section{padding:0 0 100px}
-.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
-.section-heading h2{font-family:var(--serif);font-size:42px;font-weight:400;margin:8px 0 0;letter-spacing:-1px}
-.section-count{font-size:11px;color:#81827b;letter-spacing:1.5px}
-.server-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.server-card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:25px;transition:transform .22s,border-color .22s}
-.server-card:hover{transform:translateY(-4px);border-color:#71854d}
-.server-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:23px}
-.server-icon{width:70px;height:70px;background:#24251f;border-radius:4px;display:grid;place-items:center}
-.server-icon img{width:51px;height:51px;object-fit:contain;image-rendering:pixelated}
-.status{font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:7px 10px;border-radius:3px}
-.status.inactive{color:#a4a59d;background:#292a26}
-.server-card h3{font-family:var(--serif);font-size:29px;font-weight:400;margin:0 0 9px}
-.server-role{font-size:14px;color:var(--green-soft);margin:0 0 18px}
-.server-ip{font-size:12px;letter-spacing:1px;color:#92938c;overflow-wrap:anywhere;margin:0 0 22px}
-.server-link{display:inline-flex;gap:10px;color:var(--green);font-size:13px;font-weight:700}
-.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.project-card{overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:4px;transition:transform .22s,border-color .22s}
-.project-card:hover{transform:translateY(-5px);border-color:#7e9552}
-.project-art{height:165px;background:linear-gradient(135deg,#25271f,#171815);padding:22px;display:flex;align-items:flex-start;justify-content:space-between}
-.project-art .art-icon{width:82px;height:82px;background:#303329;border-radius:5px;display:grid;place-items:center}
-.project-art img{width:61px;height:61px;object-fit:contain;image-rendering:pixelated}
-.project-number{font-size:11px;letter-spacing:2px;color:#8a8c81}
+.section{padding:85px 0}
+.section-top{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:30px}
+.section-top h2,.section h2{font:500 clamp(34px,5vw,48px) var(--serif);letter-spacing:-1.3px;margin:0}
+.section-top p{color:var(--muted);max-width:450px;line-height:1.7;margin:0}
+.preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.preview-card{background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:5px;transition:.25s}
+.preview-card:hover{border-color:#66774b;transform:translateY(-5px)}
+.preview-card .mini-icon{width:45px;height:45px;object-fit:contain;image-rendering:pixelated;margin-bottom:22px}
+.preview-card h3{font:500 25px var(--serif);margin:0 0 10px}
+.preview-card p{color:var(--muted);line-height:1.65;margin:0}
+.text-link{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-weight:800;font-size:14px;margin-top:20px}
+.text-link:hover{gap:14px}
+.page-intro{padding:115px 0 55px}
+.page-intro .page-heading{font-size:clamp(52px,7vw,78px)}
+.page-intro p{font-size:21px;line-height:1.7;color:var(--muted);max-width:850px;margin:25px 0 0}
+.toolbar{display:flex;gap:12px;align-items:center;margin:22px 0 35px;flex-wrap:wrap}
+.search-box{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);padding:0 17px;height:54px;flex:1;min-width:220px;border-radius:4px}
+.search-box span{color:var(--muted);font-size:20px}
+.search-box input{background:none;border:0;outline:0;color:var(--text);width:100%;font-size:15px}
+.search-box input::placeholder{color:#85867f}
+.count{color:var(--muted);font-size:13px;white-space:nowrap}
+.plugin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plugin-card{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:20px;min-height:165px;cursor:pointer;transition:.22s;display:flex;flex-direction:column}
+.plugin-card:hover{border-color:#778b53;transform:translateY(-4px);background:#1d1f1a}
+.plugin-card-top{display:flex;align-items:center;gap:14px}
+.plugin-card img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}
+.plugin-card h3{font:500 23px var(--serif);margin:0}
+.plugin-card p{font-size:14px;color:var(--muted);line-height:1.55;margin:15px 0 0}
+.plugin-card small{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-top:auto;padding-top:15px}
+.empty{padding:45px;text-align:center;color:var(--muted);grid-column:1/-1}
+.work-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 34px}
+.work-tab{border:1px solid var(--line);background:var(--panel);padding:13px 21px;border-radius:4px;font-weight:700;color:#b9bab4;cursor:pointer;transition:.2s}
+.work-tab:hover{border-color:#758750;color:white}
+.work-tab.active{background:var(--green);color:#111;border-color:var(--green)}
+.work-view{display:none;animation:pageIn .3s ease}
+.work-view.active{display:block}
+.subheading{font:500 32px var(--serif);margin:0 0 22px}
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.project-card{background:var(--panel);border:1px solid var(--line);border-radius:5px;overflow:hidden;transition:.25s}
+.project-card:hover{transform:translateY(-5px);border-color:#72854d}
+.project-image{height:235px;background:#20221e;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.project-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.project-card:hover .project-image img{transform:scale(1.035)}
+.project-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.42));pointer-events:none}
+.project-image .image-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#aaa;font:500 27px var(--serif)}
+.image-fallback img{width:50px;height:50px;object-fit:contain}
 .project-body{padding:23px}
-.project-type{font-size:10px;color:var(--green-soft);font-weight:700;letter-spacing:1.3px}
-.project-body h3{font-family:var(--serif);font-size:28px;font-weight:400;margin:12px 0}
-.project-body p{font-size:13px;line-height:1.75;color:#a0a198;min-height:91px;margin:0}
-.project-tags{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 24px}
-.project-tags span{background:#292b24;color:#bfc0b7;font-size:10px;padding:6px 9px;border-radius:3px}
-.project-link{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:13px;font-weight:700}
-.work-note{margin-top:24px;color:#777970;font-size:12px;line-height:1.7}
-.discord-panel{background:var(--surface);border:1px solid var(--border);padding:40px;border-radius:4px;max-width:700px;margin-bottom:100px}
-.discord-panel h2{font-family:var(--serif);font-weight:400;font-size:40px;margin:0 0 15px}
-.discord-panel p{color:var(--muted);line-height:1.8}
-.discord-name{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#24251f;padding:17px 19px;margin-top:25px;border-radius:4px}
-.discord-name strong{font-size:17px}
-.copy-btn{border:0;background:var(--green);color:#171911;padding:10px 14px;border-radius:3px;font-size:12px;font-weight:800}
-.footer{border-top:1px solid var(--border);padding:30px 0;color:#777970;font-size:12px}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.footer-links{display:flex;gap:22px;flex-wrap:wrap}
-.footer a:hover{color:var(--green)}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
-.modal-backdrop.open{display:flex}
-.modal{width:min(100%,650px);max-height:85vh;overflow:auto;background:#191a17;border:1px solid #3a3c31;border-radius:5px;padding:30px;animation:modalIn .25s ease}
-@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-.modal-head{display:flex;align-items:center;justify-content:space-between;gap:15px}
-.modal-title-wrap{display:flex;align-items:center;gap:15px}
-.modal-title-wrap h2{font-family:var(--serif);font-weight:400;font-size:32px;margin:0}
-.modal-close{border:0;background:#292a25;color:white;width:38px;height:38px;border-radius:3px;font-size:22px}
-.modal-description{color:#a8a99f;line-height:1.8;font-size:14px;margin:25px 0}
-.modal-section{border-top:1px solid var(--border);padding:20px 0}
-.modal-section h3{font-size:12px;text-transform:uppercase;letter-spacing:1.3px;color:var(--green-soft);margin:0 0 13px}
-.modal-section pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#11120f;padding:15px;color:#d6d8cd;font-size:12px;line-height:1.8;border-radius:3px}
-.modal-section p{color:#a8a99f;font-size:13px;line-height:1.8;margin:0}
-.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-@media(max-width:900px){
- .plugin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .nav-links{gap:23px}
-}
-@media(max-width:650px){
- .site-header{height:72px}
- .nav-wrap{width:calc(100% - 34px)}
+.project-title{display:flex;align-items:center;gap:13px}
+.project-title img{width:35px;height:35px;object-fit:contain;image-rendering:pixelated}
+.project-title h3{font:500 27px var(--serif);margin:0}
+.project-body p{color:var(--muted);line-height:1.65;font-size:14px;margin:13px 0 17px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+.tag{font-size:11px;color:#c7c9bd;border:1px solid #363832;padding:6px 9px;border-radius:3px}
+.project-actions{display:flex;gap:17px;flex-wrap:wrap;margin-top:18px}
+.project-actions a{color:var(--green);font-weight:800;font-size:13px}
+.server-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.server-card{display:flex;align-items:center;gap:17px;padding:19px;background:var(--panel);border:1px solid var(--line);border-radius:5px;transition:.2s}
+.server-card:hover{border-color:#758750;transform:translateY(-3px)}
+.server-logo{width:57px;height:57px;border-radius:4px;background:#242620;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.server-logo img{width:43px;height:43px;object-fit:contain}
+.server-logo .fallback-item{width:39px;height:39px;object-fit:contain;image-rendering:pixelated}
+.server-info{min-width:0;flex:1}
+.server-info h3{font:500 23px var(--serif);margin:0 0 5px}
+.server-role{color:var(--green);font-weight:700;font-size:13px}
+.server-ip{color:var(--muted);font-size:12px;margin-top:7px;overflow-wrap:anywhere}
+.server-status{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#9da092;border:1px solid #383a33;padding:6px 8px;border-radius:3px;white-space:nowrap}
+.server-status.active{color:var(--green);border-color:#53663a}
+.contact-panel{background:var(--panel);border:1px solid var(--line);padding:38px;border-radius:5px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.contact-panel h2{font:500 37px var(--serif);margin:0 0 10px}
+.contact-panel p{color:var(--muted);line-height:1.6;margin:0}
+.contact-links{display:flex;gap:10px;flex-wrap:wrap}
+.contact-line{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:20px 0;border-bottom:1px solid var(--line)}
+.contact-line:last-child{border-bottom:0}
+.contact-line span{color:var(--muted)}
+.contact-line strong{font-weight:700}
+.copy-btn{background:var(--panel2);border:1px solid var(--line);padding:9px 13px;border-radius:3px;cursor:pointer;font-size:12px}
+.copy-btn:hover{border-color:var(--green)}
+footer{border-top:1px solid var(--line);padding:34px 5.5%;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px}
+footer .footer-brand{font:500 24px var(--serif);color:var(--text)}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a:hover{color:var(--green)}
+.modal-wrap{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
+.modal-wrap.open{display:flex}
+.modal{background:#191a18;border:1px solid #3a3c34;width:min(700px,100%);max-height:88vh;overflow:auto;border-radius:6px;padding:30px;animation:pageIn .25s ease}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.modal-title{display:flex;align-items:center;gap:15px}
+.modal-title img{width:55px;height:55px;object-fit:contain;image-rendering:pixelated}
+.modal-title h2{font:500 35px var(--serif);margin:0}
+.close-modal{border:1px solid var(--line);background:none;width:38px;height:38px;border-radius:4px;font-size:22px;cursor:pointer}
+.modal-desc{color:var(--muted);line-height:1.7;margin:22px 0}
+.modal h3{font:500 23px var(--serif);margin:25px 0 12px}
+.code-list{background:#11120f;border:1px solid var(--line);padding:15px;border-radius:4px;display:grid;gap:9px}
+.code-list code{color:#d9ff91;font-size:13px;overflow-wrap:anywhere}
+.modal-note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:13px}
+.modal-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:var(--green);color:#111;padding:12px 18px;border-radius:4px;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:150}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){
+ header{height:75px;padding:0 5%}
  .brand{font-size:30px}
- .nav-right{gap:10px}
- .nav-links{gap:18px}
- .nav-link{height:72px;font-size:13px}
- .nav-link.active:after{bottom:11px;left:-7px;right:-7px}
- .search-open{font-size:20px;padding:5px}
- .container{width:calc(100% - 36px)}
- .hero{padding:95px 0 50px}
- .hero h1{letter-spacing:-2px}
- .hero-copy{font-size:17px}
- .stats{grid-template-columns:repeat(2,1fr);margin:42px 0}
- .stat{padding:20px 14px;border-bottom:1px solid var(--border)}
- .stat:nth-child(2){border-right:0}
- .stat:nth-child(3){padding-left:0;border-bottom:0}
- .stat:nth-child(4){border-bottom:0}
- .stat strong{font-size:32px}
- .home-bottom{grid-template-columns:1fr;gap:40px;padding-bottom:70px}
- .page-intro{padding:75px 0 45px}
- .page-title{letter-spacing:-2px}
- .page-description{font-size:16px}
- .plugin-toolbar{align-items:flex-start;flex-direction:column}
- .plugin-search{width:100%}
- .plugin-grid{grid-template-columns:1fr;gap:11px;padding-bottom:70px}
- .plugin-card{min-height:0;padding:18px}
- .server-grid,.project-grid{grid-template-columns:1fr}
- .section-heading h2{font-size:34px}
- .work-section{padding-bottom:70px}
- .project-body p{min-height:0}
- .discord-panel{padding:25px;margin-bottom:70px}
- .footer-inner{align-items:flex-start;flex-direction:column}
+ .nav{gap:22px}
+ .nav button{font-size:14px}
+ .header-right{gap:8px}
+ .hero{padding:95px 0 65px;min-height:auto}
+ .plugin-grid{grid-template-columns:repeat(2,1fr)}
+ .preview-grid{grid-template-columns:repeat(2,1fr)}
+ .project-image{height:190px}
 }
-@media(max-width:390px){
- .nav-wrap{width:calc(100% - 24px)}
- .nav-links{gap:12px}
- .nav-link{font-size:12px}
- .search-open{display:none}
+@media(max-width:600px){
+ header{height:72px}
+ .nav{position:absolute;left:0;right:0;top:72px;background:#141512;border-bottom:1px solid var(--line);padding:0 5%;display:none;justify-content:space-between;gap:12px}
+ .nav.open{display:flex}
+ .nav button{padding:20px 0;font-size:13px}
+ .nav button.active:after{bottom:8px;left:0;right:0}
+ .mobile-menu{display:block}
+ .search-toggle{font-size:21px}
+ .container{width:90%}
+ .hero{padding:78px 0 55px}
+ .hero h1{font-size:57px;letter-spacing:-2px}
+ .hero-copy{font-size:18px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stat:nth-child(2){border-right:0}
+ .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .stat strong{font-size:34px}
+ .section{padding:60px 0}
+ .section-top{display:block}
+ .section-top p{margin-top:13px}
+ .preview-grid{grid-template-columns:1fr}
+ .page-intro{padding:75px 0 35px}
+ .page-intro p{font-size:17px}
+ .plugin-grid{grid-template-columns:1fr}
+ .plugin-card{min-height:145px}
+ .project-grid{grid-template-columns:1fr}
+ .project-image{height:210px}
+ .server-list{grid-template-columns:1fr}
+ .contact-panel{display:block;padding:25px}
+ .contact-links{margin-top:20px}
+ footer{align-items:flex-start;flex-direction:column;padding:28px 5%}
+ .modal{padding:22px}
+ .modal-title h2{font-size:28px}
+ .count{width:100%}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="nav-wrap">
-    <a class="brand" href="#home" data-page="home">Devamy</a>
-    <div class="nav-right">
-      <button class="search-open" aria-label="Search plugins" id="headerSearch">⌕</button>
-      <nav class="nav-links">
-        <a class="nav-link" href="#home" data-page="home">Home</a>
-        <a class="nav-link" href="#plugins" data-page="plugins">Plugins</a>
-        <a class="nav-link" href="#work" data-page="work">Work</a>
-        <a class="nav-link" href="#discord" data-page="discord">Discord</a>
-      </nav>
-      <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
-    </div>
+<header>
+  <a class="brand" href="#home" aria-label="Devamy home">Devamy</a>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="home"><span class="nav-mark">✦</span>Home</button>
+    <button data-page="plugins"><span class="nav-mark">✦</span>Plugins</button>
+    <button data-page="work"><span class="nav-mark">✦</span>Work</button>
+    <button data-page="connect"><span class="nav-mark">✦</span>Connect</button>
+  </nav>
+  <div class="header-right">
+    <button class="search-toggle" aria-label="Open plugin search" onclick="goToSearch()">⌕</button>
+    <button class="mobile-menu" aria-label="Toggle navigation" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
   </div>
 </header>
 
 <main id="main">
-
 <section class="page active" id="page-home">
   <div class="container">
     <div class="hero">
-      <div class="eyebrow">INDEPENDENT MINECRAFT DEVELOPMENT</div>
-      <h1>Server plugins,<br>made properly.</h1>
-      <p class="hero-copy">
-        46 plugins for Paper and Folia.
-        <strong>One developer, plain docs, a demo of each.</strong>
-      </p>
+      <div class="eyebrow">Independent Minecraft Development</div>
+      <h1>Server plugins,<br>made <span>properly.</span></h1>
+      <p class="hero-copy">46 plugins for Paper and Folia. One developer, clear documentation, and practical tools built to make server management easier.</p>
       <div class="hero-actions">
-        <a href="#plugins" class="btn btn-primary" data-page="plugins">Browse the plugins <span>↗</span></a>
-        <a href="#discord" class="btn btn-secondary" data-page="discord">Get in touch <span>↗</span></a>
+        <button class="btn primary" onclick="navigate('plugins')">Browse the plugins <span>↗</span></button>
+        <button class="btn secondary" onclick="navigate('connect')">Work with me <span>↗</span></button>
+      </div>
+      <div class="made-line">
+        <strong>Made by Devamy</strong>
+        <span>with</span>
+        <img class="made-item" id="madeItem" src="https://blockrender.dev/render/item/nether_star.png?size=128" alt="Minecraft item">
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>46</strong><span>Plugins</span></div>
+        <div class="stat"><strong>229</strong><span>Commands</span></div>
+        <div class="stat"><strong>535</strong><span>Permissions</span></div>
+        <div class="stat"><strong>26,028</strong><span>Lines of config</span></div>
       </div>
     </div>
 
-    <div class="stats">
-      <div class="stat"><strong>46</strong><span>plugins</span></div>
-      <div class="stat"><strong>229</strong><span>commands</span></div>
-      <div class="stat"><strong>535</strong><span>permissions</span></div>
-      <div class="stat"><strong>26,028</strong><span>lines of config</span></div>
-    </div>
+    <section class="section">
+      <div class="section-top">
+        <h2>Built for Minecraft servers.</h2>
+        <p>A growing collection of plugins focused on useful features, reliable performance and straightforward configuration.</p>
+      </div>
+      <div class="preview-grid">
+        <article class="preview-card">
+          <img class="mini-icon" src="https://blockrender.dev/render/item/command_block.png?size=128" alt="">
+          <h3>Server management</h3>
+          <p>Staff tools, permissions, security and server-wide settings in one connected plugin suite.</p>
+          <button class="text-link" onclick="navigate('plugins')">Explore plugins ↗</button>
+        </article>
+        <article class="preview-card">
+          <img class="mini-icon" src="https://blockrender.dev/render/item/ender_pearl.png?size=128" alt="">
+          <h3>Gameplay systems</h3>
+          <p>Teleportation, teams, homes, trading and features that keep survival servers moving.</p>
+          <button class="text-link" onclick="navigate('plugins')">View the collection ↗</button>
+        </article>
+        <article class="preview-card">
+          <img class="mini-icon" src="https://blockrender.dev/render/item/diamond.png?size=128" alt="">
+          <h3>Projects and experience</h3>
+          <p>Web projects, Minecraft servers and development work collected in one portfolio.</p>
+          <button class="text-link" onclick="navigate('work')">See my work ↗</button>
+        </article>
+      </div>
+    </section>
 
-    <div class="home-bottom">
-      <div>
-        <span class="eyebrow">ABOUT THE DEVELOPER</span>
-        <h2>Built independently.</h2>
-        <p>
-          Devamy is one developer making Minecraft server plugins and taking
-          commissions for plugins, server setups and websites. I use AI to
-          code my plugins. I plan them, test them and support them myself.
-        </p>
-        <div class="made-line">
-          <span>Made with</span>
-          <img id="rotatingItem" src="https://blockrender.dev/render/item/diamond_pickaxe.png?size=512" alt="Minecraft item">
-          <span>and attention to detail.</span>
+    <section class="section">
+      <div class="contact-panel">
+        <div>
+          <h2>Got something in mind?</h2>
+          <p>Have a plugin idea, a server project or a website in mind? Let's talk.</p>
+        </div>
+        <div class="contact-links">
+          <button class="btn primary" onclick="navigate('connect')">Get in touch ↗</button>
+          <a class="btn secondary" href="https://github.com/resurect63" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
-      <div>
-        <span class="eyebrow">WHAT I DO</span>
-        <h2>Got something in mind?</h2>
-        <p>
-          From custom Minecraft plugins to server development and web projects,
-          I work on practical solutions built around what your community needs.
-        </p>
-        <div class="hero-actions">
-          <a href="#discord" class="btn btn-primary" data-page="discord">Start a conversation <span>↗</span></a>
-          <a href="#work" class="btn btn-secondary" data-page="work">View my work <span>↗</span></a>
-        </div>
-      </div>
-    </div>
+    </section>
   </div>
 </section>
 
 <section class="page" id="page-plugins">
   <div class="container">
     <div class="page-intro">
-      <span class="eyebrow">THE PLUGIN COLLECTION</span>
-      <h1 class="page-title">Plugins</h1>
-      <p class="page-description">
-        46 plugins for Paper and Folia servers. Browse the full collection
-        or search by name and feature. Every plugin is part of the Devamy suite.
-      </p>
+      <div class="eyebrow">The plugin collection</div>
+      <h1 class="page-heading">Plugins</h1>
+      <p>46 plugins for Paper and Folia servers. Browse the full collection or search for a feature. Every plugin has its own details and command examples.</p>
     </div>
-
-    <div class="plugin-toolbar">
-      <label class="plugin-search">
-        <span>⌕</span>
-        <input type="search" id="pluginSearch" placeholder="Search all 46 plugins..." autocomplete="off">
-      </label>
-      <span class="plugin-total" id="pluginCount">46 PLUGINS</span>
+    <div class="toolbar">
+      <label class="search-box"><span>⌕</span><input id="pluginSearch" type="search" placeholder="Search plugins..." autocomplete="off"></label>
+      <div class="count" id="pluginCount">46 plugins</div>
     </div>
-
     <div class="plugin-grid" id="pluginGrid"></div>
-    <div class="empty-state" id="emptyState">No plugins found. Try another search.</div>
   </div>
 </section>
 
 <section class="page" id="page-work">
   <div class="container">
-    <div class="page-intro work-intro">
-      <span class="eyebrow">PORTFOLIO / EXPERIENCE</span>
-      <h1 class="page-title">Work</h1>
-      <p class="page-description">
-        Minecraft servers, development experience and personal projects.
-        A collection of communities I've worked with and products I've built.
-      </p>
+    <div class="page-intro">
+      <div class="eyebrow">Selected experience</div>
+      <h1 class="page-heading">Work</h1>
+      <p>Web projects, Minecraft plugins and the servers I have worked with. A collection of development projects and roles across different communities.</p>
     </div>
 
-    <section class="work-section">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">01 / EXPERIENCE</span>
-          <h2>Minecraft Servers</h2>
-        </div>
-        <span class="section-count">05 SERVERS</span>
-      </div>
+    <div class="work-tabs">
+      <button class="work-tab active" data-work="websites">Websites & Projects</button>
+      <button class="work-tab" data-work="plugins">Plugins</button>
+      <button class="work-tab" data-work="servers">Servers</button>
+    </div>
 
-      <div class="server-grid">
-        <article class="server-card">
-          <div class="server-top">
-            <div class="server-icon"><img src="https://blockrender.dev/render/item/iron_pickaxe.png?size=512" alt="NightCraft"></div>
-            <span class="status inactive">Inactive</span>
-          </div>
-          <h3>NightCraft</h3>
-          <p class="server-role">Trial Development</p>
-          <p class="server-ip">PLAY.NIGHTCRAFT.IR</p>
-          <a class="server-link" href="https://nightcraft.ir/" target="_blank" rel="noopener">Website <span>↗</span></a>
-        </article>
-
-        <article class="server-card">
-          <div class="server-top">
-            <div class="server-icon"><img src="https://blockrender.dev/render/item/command_block.png?size=512" alt="MT-Craft"></div>
-            <span class="status inactive">Inactive</span>
-          </div>
-          <h3>MT-Craft</h3>
-          <p class="server-role">Development</p>
-          <p class="server-ip">MT-CRAFT.NET</p>
-          <a class="server-link" href="https://mt-craft.net/" target="_blank" rel="noopener">Server address <span>↗</span></a>
-        </article>
-
-        <article class="server-card">
-          <div class="server-top">
-            <div class="server-icon"><img src="https://blockrender.dev/render/item/diamond_sword.png?size=512" alt="LineCraft"></div>
-            <span class="status inactive">Inactive</span>
-          </div>
-          <h3>LineCraft</h3>
-          <p class="server-role">Senior Admin</p>
-          <p class="server-ip">PLAY.LINECRAFT.COM</p>
-          <a class="server-link" href="https://play.linecraft.com/" target="_blank" rel="noopener">Server address <span>↗</span></a>
-        </article>
-
-        <article class="server-card">
-          <div class="server-top">
-            <div class="server-icon"><img src="https://blockrender.dev/render/item/nether_star.png?size=512" alt="Universe Game"></div>
-            <span class="status inactive">Inactive</span>
-          </div>
-          <h3>Universe Game</h3>
-          <p class="server-role">Manager</p>
-          <p class="server-ip">PLAY.UNIVERSEGAME.IR</p>
-          <a class="server-link" href="https://play.universegame.ir/" target="_blank" rel="noopener">Server address <span>↗</span></a>
-        </article>
-
-        <article class="server-card">
-          <div class="server-top">
-            <div class="server-icon"><img src="https://blockrender.dev/render/item/diamond_chestplate.png?size=512" alt="Vanta MC"></div>
-            <span class="status inactive">Inactive</span>
-          </div>
-          <h3>Vanta MC</h3>
-          <p class="server-role">Assistant</p>
-          <p class="server-ip">VANTA-MC.COM</p>
-          <a class="server-link" href="https://vanta-mc.com/" target="_blank" rel="noopener">Website <span>↗</span></a>
-        </article>
-      </div>
-    </section>
-
-    <section class="work-section">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">02 / PERSONAL WORK</span>
-          <h2>Projects</h2>
-        </div>
-        <span class="section-count">GITHUB PAGES / 03</span>
-      </div>
-
+    <div class="work-view active" id="work-websites">
+      <h2 class="subheading">Websites and projects.</h2>
       <div class="project-grid">
         <article class="project-card">
-          <div class="project-art">
-            <div class="art-icon"><img src="https://blockrender.dev/render/item/ender_chest.png?size=512" alt="NodeDrop"></div>
-            <span class="project-number">01</span>
+          <div class="project-image">
+            <img src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fresurect63.github.io%2FNodeDrop%2F?w=1200" alt="NodeDrop website preview" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="image-fallback" style="display:none"><img src="https://blockrender.dev/render/item/dropper.png?size=128" alt="">NodeDrop</div>
           </div>
           <div class="project-body">
-            <span class="project-type">WEB PROJECT</span>
-            <h3>NodeDrop</h3>
-            <p>A web project for sharing and managing files through a clean interface.</p>
-            <div class="project-tags"><span>Node.js</span><span>Web</span><span>JavaScript</span></div>
-            <a class="project-link" href="https://resurect63.github.io/NodeDrop/" target="_blank" rel="noopener">Visit Website <span>↗</span></a>
+            <div class="project-title"><img src="https://blockrender.dev/render/item/dropper.png?size=128" alt=""><h3>NodeDrop</h3></div>
+            <p>A web project hosted on GitHub Pages.</p>
+            <div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Web</span></div>
+            <div class="project-actions"><a href="https://resurect63.github.io/NodeDrop/" target="_blank" rel="noopener">Open website ↗</a><a href="https://github.com/resurect63/NodeDrop" target="_blank" rel="noopener">Source code ↗</a></div>
           </div>
         </article>
 
         <article class="project-card">
-          <div class="project-art">
-            <div class="art-icon"><img src="https://blockrender.dev/render/item/diamond_helmet.png?size=512" alt="ImperialLauncher"></div>
-            <span class="project-number">02</span>
+          <div class="project-image">
+            <img src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fresurect63.github.io%2FImperialLauncher%2F?w=1200" alt="ImperialLauncher website preview" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="image-fallback" style="display:none"><img src="https://blockrender.dev/render/item/command_block.png?size=128" alt="">ImperialLauncher</div>
           </div>
           <div class="project-body">
-            <span class="project-type">MINECRAFT PROJECT</span>
-            <h3>ImperialLauncher</h3>
-            <p>A Minecraft launcher project with a dedicated website and project information.</p>
-            <div class="project-tags"><span>Minecraft</span><span>Launcher</span><span>Web</span></div>
-            <a class="project-link" href="https://resurect63.github.io/ImperialLauncher/" target="_blank" rel="noopener">Visit Website <span>↗</span></a>
+            <div class="project-title"><img src="https://blockrender.dev/render/item/command_block.png?size=128" alt=""><h3>ImperialLauncher</h3></div>
+            <p>A launcher-related web project hosted on GitHub Pages.</p>
+            <div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Web</span></div>
+            <div class="project-actions"><a href="https://resurect63.github.io/ImperialLauncher/" target="_blank" rel="noopener">Open website ↗</a><a href="https://github.com/resurect63/ImperialLauncher" target="_blank" rel="noopener">Source code ↗</a></div>
           </div>
         </article>
 
         <article class="project-card">
-          <div class="project-art">
-            <div class="art-icon"><img src="https://blockrender.dev/render/item/compass.png?size=512" alt="MineDex"></div>
-            <span class="project-number">03</span>
+          <div class="project-image">
+            <img src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fresurect63.github.io%2Fminedex%2F?w=1200" alt="MineDex website preview" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="image-fallback" style="display:none"><img src="https://blockrender.dev/render/item/enchanted_book.png?size=128" alt="">MineDex</div>
           </div>
           <div class="project-body">
-            <span class="project-type">MINECRAFT WEB PROJECT</span>
-            <h3>MineDex</h3>
-            <p>A Minecraft-focused web project built as part of my personal development work.</p>
-            <div class="project-tags"><span>Minecraft</span><span>Web</span><span>JavaScript</span></div>
-            <a class="project-link" href="https://resurect63.github.io/MineDex/" target="_blank" rel="noopener">Visit Website <span>↗</span></a>
+            <div class="project-title"><img src="https://blockrender.dev/render/item/enchanted_book.png?size=128" alt=""><h3>MineDex</h3></div>
+            <p>A Minecraft-themed web project hosted on GitHub Pages.</p>
+            <div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Web</span></div>
+            <div class="project-actions"><a href="https://resurect63.github.io/minedex/" target="_blank" rel="noopener">Open website ↗</a><a href="https://github.com/resurect63/minedex" target="_blank" rel="noopener">Source code ↗</a></div>
           </div>
         </article>
       </div>
-      <p class="work-note">Project links use the standard GitHub Pages address format. Replace them if a project uses a custom domain or a different repository name.</p>
-    </section>
+    </div>
 
-    <section class="work-section">
-      <div class="work-contact">
-        <span class="eyebrow">HAVE A PROJECT IN MIND?</span>
-        <h2>Let's build something.</h2>
-        <p>Have an idea or need a developer for your next project?</p>
-        <a href="#discord" class="btn btn-primary" data-page="discord">Get in touch <span>↗</span></a>
+    <div class="work-view" id="work-plugins">
+      <h2 class="subheading">Minecraft plugins.</h2>
+      <p style="color:var(--muted);line-height:1.7;margin:-5px 0 25px">A collection of 46 plugins developed for Paper and Folia servers.</p>
+      <div class="plugin-grid" id="workPluginGrid"></div>
+    </div>
+
+    <div class="work-view" id="work-servers">
+      <h2 class="subheading">Servers I have worked with.</h2>
+      <p style="color:var(--muted);line-height:1.7;margin:-5px 0 25px">Development and management roles across Minecraft communities.</p>
+      <div class="server-list">
+        <article class="server-card">
+          <div class="server-logo"><img src="https://www.google.com/s2/favicons?domain=nightcraft.ir&sz=128" alt="NightCraft logo" onerror="this.src='https://blockrender.dev/render/item/diamond_sword.png?size=128'"></div>
+          <div class="server-info"><h3>NightCraft</h3><div class="server-role">Role: Trial Development</div><div class="server-ip">PLAY.NIGHTCRAFT.IR</div></div>
+          <span class="server-status">Past</span>
+        </article>
+        <article class="server-card">
+          <div class="server-logo"><img src="https://www.google.com/s2/favicons?domain=mt-craft.net&sz=128" alt="MT Craft logo" onerror="this.src='https://blockrender.dev/render/item/iron_pickaxe.png?size=128'"></div>
+          <div class="server-info"><h3>MT Craft</h3><div class="server-role">Role: Development</div><div class="server-ip">mt-craft.net</div></div>
+          <span class="server-status">Past</span>
+        </article>
+        <article class="server-card">
+          <div class="server-logo"><img src="https://www.google.com/s2/favicons?domain=linecraft.com&sz=128" alt="LineCraft logo" onerror="this.src='https://blockrender.dev/render/item/emerald.png?size=128'"></div>
+          <div class="server-info"><h3>LineCraft</h3><div class="server-role">Role: Senior Admin</div><div class="server-ip">play.linecraft.com</div></div>
+          <span class="server-status">Past</span>
+        </article>
+        <article class="server-card">
+          <div class="server-logo"><img src="https://www.google.com/s2/favicons?domain=universegame.ir&sz=128" alt="Universe Game logo" onerror="this.src='https://blockrender.dev/render/item/nether_star.png?size=128'"></div>
+          <div class="server-info"><h3>Universe Game</h3><div class="server-role">Role: Manager</div><div class="server-ip">play.universegame.ir</div></div>
+          <span class="server-status">Past</span>
+        </article>
+        <article class="server-card">
+          <div class="server-logo"><img src="https://www.google.com/s2/favicons?domain=vanta-mc.com&sz=128" alt="VantaMC logo" onerror="this.src='https://blockrender.dev/render/item/ender_eye.png?size=128'"></div>
+          <div class="server-info"><h3>VantaMC</h3><div class="server-role">Role: Assistant</div><div class="server-ip">vanta-mc.com</div></div>
+          <span class="server-status">Past</span>
+        </article>
       </div>
-    </section>
+    </div>
   </div>
 </section>
 
-<section class="page" id="page-discord">
+<section class="page" id="page-connect">
   <div class="container">
     <div class="page-intro">
-      <span class="eyebrow">GET IN TOUCH</span>
-      <h1 class="page-title">Discord</h1>
-      <p class="page-description">
-        Have a question, a commission or an idea for a project?
-        Reach out and let's talk about it.
-      </p>
+      <div class="eyebrow">Let's work together</div>
+      <h1 class="page-heading">Connect</h1>
+      <p>Have a project in mind, need a custom Minecraft plugin, or want to discuss development? Get in touch through one of the links below.</p>
     </div>
-    <div class="discord-panel">
-      <h2>Let's talk.</h2>
-      <p>
-        For plugin inquiries, custom development, server setups and collaborations,
-        you can contact me through Discord or GitHub.
-      </p>
-      <div class="discord-name">
-        <strong>.resurect.</strong>
-        <button class="copy-btn" id="copyDiscord">Copy username</button>
+    <div class="contact-panel">
+      <div><h2>Start a conversation.</h2><p>For plugin commissions, server development and web projects.</p></div>
+      <div class="contact-links">
+        <a class="btn primary" href="https://github.com/resurect63" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn secondary" href="https://discord.com/app" target="_blank" rel="noopener">Open Discord ↗</a>
       </div>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://discord.com/app" target="_blank" rel="noopener">Open Discord <span>↗</span></a>
-        <a class="btn btn-secondary" href="https://github.com/resurect63" target="_blank" rel="noopener">GitHub <span>↗</span></a>
-      </div>
+    </div>
+    <div style="margin-top:35px;border-top:1px solid var(--line)">
+      <div class="contact-line"><span>GitHub</span><strong><a href="https://github.com/resurect63" target="_blank" rel="noopener">github.com/resurect63 ↗</a></strong></div>
+      <div class="contact-line"><span>Discord</span><div style="display:flex;align-items:center;gap:12px"><strong>.resurect.</strong><button class="copy-btn" onclick="copyText('.resurect.')">Copy username</button></div></div>
     </div>
   </div>
 </section>
-
 </main>
 
-<footer class="footer">
-  <div class="container footer-inner">
-    <span>© 2026 Devamy Studios. Not affiliated with Mojang or Microsoft.</span>
-    <div class="footer-links">
-      <a href="#plugins" data-page="plugins">Plugins</a>
-      <a href="#work" data-page="work">Work</a>
-      <a href="https://github.com/resurect63" target="_blank" rel="noopener">GitHub</a>
-      <a href="#discord" data-page="discord">Discord</a>
-    </div>
+<footer>
+  <a class="footer-brand" href="#home">Devamy</a>
+  <div class="footer-links">
+    <a href="#plugins" onclick="navigate('plugins')">Plugins</a>
+    <a href="#work" onclick="navigate('work')">Work</a>
+    <a href="https://github.com/resurect63" target="_blank" rel="noopener">GitHub</a>
+    <a href="#connect" onclick="navigate('connect')">Connect</a>
   </div>
+  <span>Devamy Studios · Not affiliated with Mojang or Microsoft.</span>
 </footer>
 
-<div class="modal-backdrop" id="pluginModal">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-wrap" id="pluginModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
     <div class="modal-head">
-      <div class="modal-title-wrap">
-        <div class="item-icon"><img id="modalIcon" src="" alt=""></div>
-        <h2 id="modalTitle"></h2>
-      </div>
-      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-title"><img id="modalIcon" src="" alt=""><h2 id="modalName"></h2></div>
+      <button class="close-modal" onclick="closeModal()" aria-label="Close">×</button>
     </div>
-    <p class="modal-description" id="modalDescription"></p>
-    <div class="modal-section">
-      <h3>Command examples</h3>
-      <pre id="modalCommands"></pre>
-    </div>
-    <div class="modal-section">
-      <h3>Requirements</h3>
-      <p>Devamy plugin suite. DCore is the shared foundation. Check the individual plugin documentation for exact version and dependency requirements.</p>
-    </div>
-    <div class="modal-section">
-      <h3>Permissions</h3>
-      <p id="modalPermissions"></p>
-    </div>
-    <div class="modal-actions">
-      <a href="#discord" class="btn btn-primary" data-page="discord">Ask about this plugin <span>↗</span></a>
-      <button class="btn btn-secondary" id="modalDone">Close</button>
-    </div>
+    <p class="modal-desc" id="modalDescription"></p>
+    <h3>Command examples</h3>
+    <div class="code-list" id="modalCommands"></div>
+    <p class="modal-note">Command examples are provided as a general guide. Exact commands and permissions may vary by plugin configuration and release.</p>
+    <h3>Requirements</h3>
+    <p class="modal-desc" style="margin:0">Paper or Folia server. Java 21 or newer is recommended. DCore may be required for integration with the Devamy plugin suite.</p>
+    <div class="modal-actions"><button class="btn primary" onclick="closeModal();navigate('connect')">Ask about this plugin ↗</button><button class="btn secondary" onclick="closeModal()">Close</button></div>
   </div>
 </div>
+<div class="toast" id="toast">Copied to clipboard</div>
 
 <script>
-const itemImages = {
-  "DAfkZone":"compass","DAnnounce":"bell","DAntiVPN":"spyglass","DAuction":"emerald",
-  "DBounty":"golden_apple","DChat":"book","DClearLag":"lava_bucket","DCombat":"iron_sword",
-  "DCommands":"command_block","DCore":"nether_star","DCrates":"chest","DCurrency":"amethyst_shard",
-  "DDeaths":"skeleton_skull","DEconomy":"gold_ingot","DEffects":"glow_ink_sac",
-  "DEnderChests":"ender_chest","DExtras":"redstone","DGames":"rabbit_foot","DGuard":"shield",
-  "DHolograms":"armor_stand","DHomes":"red_bed","DKeyAll":"tripwire_hook","DKits":"diamond_chestplate",
-  "DLinks":"book","DLootDrops":"barrel","DMobToggle":"rotten_flesh","DNpcs":"player_head",
-  "DOrders":"paper","DReports":"writable_book","DRollbacks":"clock","DRtp":"ender_pearl",
-  "DRules":"knowledge_book","DSell":"hopper","DSettings":"comparator","DShop":"emerald",
-  "DSpawn":"compass","DSpawners":"spawner","DStaff":"iron_helmet","DStats":"experience_bottle",
-  "DTags":"name_tag","DTeam":"white_banner","DTools":"netherite_pickaxe","DTpa":"ender_pearl",
-  "DVote":"diamond","DWarps":"lodestone","DWipe":"tnt"
-};
-
-const plugins = [
-["DAfkZone","Wand-defined AFK zones that reward players with points for staying inside them.","/afk [zone]\n/afkzone wand\n/afkzone pos1\n/afkzone pos2\n/afkzone create <name>\n/afkzone remove <name>\n/afkzone list\n/afkzone info <name>\n/afkzone tp <name>\n/afkzone settp\n/afkzone menu\n/afkzone commands <zone>\n/afkzone reload","dafkzone.use, dafkzone.earn, dafkzone.bypass.iplimit, dafkzone.admin"],
-["DAnnounce","Join, welcome, quit and kill broadcasts with configurable messages.","/dannounce reload\n/dannounce test","dannounce.admin"],
-["DAntiVPN","VPN, proxy and country checks for incoming players.","/antivpn reload\n/antivpn check <player>","dantivpn.admin"],
-["DAuction","Player-to-player auction house with history and offline item returns.","/auction\n/auction sell <price>\n/auction history","dauction.use, dauction.admin"],
-["DBounty","Players can place and claim bounties on other players.","/bounty <player> <amount>\n/bounty top","dbounty.use, dbounty.admin"],
-["DChat","Private messages, replies, receive toggle, ignore lists, social spy and chat mutes.","/msg <player> <message>\n/reply <message>\n/ignore <player>","dchat.use, dchat.admin"],
-["DClearLag","Removes ground clutter on a timer with configurable countdown warnings.","/clearlag\n/clearlag reload","dclearlag.admin"],
-["DCombat","Combat tagging prevents players from escaping spawn or logging out mid-fight.","/combat status\n/combat reload","dcombat.bypass, dcombat.admin"],
-["DCommands","Per-group command whitelist, unknown-command replies, spam limits and capitalization fixes.","/dcommands reload\n/dcommands check <player>","dcommands.admin"],
-["DCore","Shared foundation for the Devamy plugin suite: player data, menus and configuration.","/dcore reload\n/dcore info","dcore.admin"],
-["DCrates","Configurable crates with keys, rewards, previews and opening animations.","/crates\n/crates key <player> <crate>\n/crates reload","dcrates.use, dcrates.admin"],
-["DCurrency","A second server currency with custom name, symbol, rewards, payments and point shop.","/points\n/points pay <player> <amount>\n/points shop","dcurrency.use, dcurrency.admin"],
-["DDeaths","Custom server death messages for PvP, mobs, lava, falls and other causes.","/ddeaths reload","ddeaths.admin"],
-["DEconomy","Player balances, payments and economy administration.","/balance\n/pay <player> <amount>\n/economy","deconomy.use, deconomy.admin"],
-["DEffects","Night vision, phantom controls and customizable kill, death, join and trail effects.","/effects\n/effects reload","deffects.use, deffects.admin"],
-["DEnderChests","Upgraded personal ender chest storage with configurable access.","/enderchest\n/ec","denderchests.use, denderchests.admin"],
-["DExtras","A collection of small server utilities, each independently switchable.","/dextras\n/dextras reload","dextras.admin"],
-["DGames","Casino games and chat games combined in one plugin.","/games\n/games reload","dgames.use, dgames.admin"],
-["DGuard","Protects operator status, dangerous commands, permissions and item exploits.","/dguard reload\n/dguard check <player>","dguard.admin"],
-["DHolograms","Floating text at spawn using vanilla text displays.","/dholograms\n/dholograms reload","dholograms.admin"],
-["DHomes","Personal homes with menus and movement-cancelled teleport countdowns.","/home\n/home set <name>\n/home delete <name>\n/homes","dhomes.use, dhomes.admin"],
-["DKeyAll","Gives every online player a crate key on a wall-clock schedule.","/keyall\n/keyall reload","dkeyall.admin"],
-["DKits","Rank kits with previews, cooldowns and a free starter kit on first join.","/kit\n/kit <name>\n/kits","dkits.use, dkits.admin"],
-["DLinks","Help screens, clickable links, link menus and custom commands from settings.","/links\n/help","dlinks.use, dlinks.admin"],
-["DLootDrops","Scheduled sky airdrops, loot tables, locator compass and in-game editor.","/lootdrop\n/lootdrop reload","dlootdrops.use, dlootdrops.admin"],
-["DMobToggle","Per-player switch to keep hostile or selected mobs away.","/mobtoggle\n/mobtoggle reload","dmobtoggle.use, dmobtoggle.admin"],
-["DNpcs","Packet NPCs with skins, actions and hologram anchors for DHolograms.","/dnpcs create <name>\n/dnpcs remove <name>\n/dnpcs reload","dnpcs.admin"],
-["DOrders","Buy orders where players pay upfront for wanted items and others fulfill them.","/orders\n/orders create\n/orders history","dorders.use, dorders.admin"],
-["DReports","Player reports with a staff review queue.","/report <player> <reason>\n/reports","dreports.use, dreports.staff"],
-["DRollbacks","Backs up player inventories and lets staff restore or export them as shulkers.","/rollback <player>\n/rollback history <player>","drollbacks.admin"],
-["DRtp","Random teleport with pre-warmed destinations, menus, duel queue and cooldowns.","/rtp\n/rtp reload","drtp.use, drtp.admin"],
-["DRules","Rule books in a menu, with each rule configured as a plain config line.","/rules\n/drules reload","drules.use, drules.admin"],
-["DSell","Item prices, drop-in sell chest, sell history and category multipliers.","/sell\n/sell all\n/sell hand","dsell.use, dsell.admin"],
-["DSettings","One menu for every per-player switch in the Devamy suite.","/settings\n/dsettings reload","dsettings.use, dsettings.admin"],
-["DShop","Server shop with configurable categories, goods and buy confirmation screens.","/shop\n/shop reload","dshop.use, dshop.admin"],
-["DSpawn","Spawn island safe zone, PvP ring and spawn teleport.","/spawn\n/setspawn\n/dspawn reload","dspawn.use, dspawn.admin"],
-["DSpawners","Virtual spawners generate loot into their own storage.","/spawners\n/spawner info","dspawners.use, dspawners.admin"],
-["DStaff","Staff commands and punishments including bans, kicks, warns, mutes and inventory tools.","/ban <player>\n/kick <player>\n/warn <player>\n/invsee <player>","dstaff.use, dstaff.admin"],
-["DStats","Player statistics and leaderboards.","/stats\n/stats <player>\n/topstats","dstats.use, dstats.admin"],
-["DTags","Chat and tab tags that players can equip behind their names.","/tags\n/tag <name>","dtags.use, dtags.admin"],
-["DTeam","Teams with invites, alliances, scores, member menus, team homes and team chat.","/team\n/team invite <player>\n/team home\n/team chat","dteam.use, dteam.admin"],
-["DTools","Special tools including 3x3 mining, tree felling, sponge, rocket, smelting and magnet.","/dtools\n/dtools give <player> <tool>","dtools.use, dtools.admin"],
-["DTpa","Teleport requests with confirmation menus and movement-cancelled countdowns.","/tpa <player>\n/tpaccept\n/tpdeny","dtpa.use, dtpa.admin"],
-["DVote","Voting with Votifier receiver, vote sites, rewards, vote party and reminders.","/vote\n/votetop\n/voteparty","dvote.use, dvote.admin"],
-["DWarps","Player-made public warps with browse menu, ratings and teleport countdowns.","/warp\n/warps\n/warp create <name>","dwarps.use, dwarps.admin"],
-["DWipe","Resets season balances, points, stats and keys, with a backup first.","/dwipe\n/dwipe preview\n/dwipe confirm","dwipe.admin"]
+const itemBase="https://blockrender.dev/render/item/";
+const plugins=[
+["DAfkZone","Wand-defined AFK zones that pay points to players who stay inside them.","compass",["/afk [zone]","/afkzone wand","/afkzone pos1","/afkzone pos2","/afkzone create <name>","/afkzone remove <name>","/afkzone list","/afkzone info <name>","/afkzone tp <name>","/afkzone settp","/afkzone menu","/afkzone commands <zone>","/afkzone reload"],"dafkzone.use · dafkzone.earn · dafkzone.bypass.iplimit · dafkzone.admin"],
+["DAnnounce","Join, welcome, quit and kill broadcasts.","bell",["/announce","/announce reload","/announce toggle"],"dannounce.admin"],
+["DAntiVPN","VPN, proxy and country checks for joining players.","spyglass",["/antivpn","/antivpn check <player>","/antivpn reload"],"dantivpn.admin"],
+["DAuction","Player-to-player auction house with history and offline returns.","bell",["/auction","/ah","/auction sell <price>","/auction history"],"dauction.use · dauction.admin"],
+["DBounty","Players can place and claim bounties on other players.","golden_apple",["/bounty","/bounty set <player> <amount>","/bounty top"],"dbounty.use · dbounty.admin"],
+["DChat","Private messages with reply, receive toggle, ignore lists, social spy and chat mutes.","book",["/msg <player> <message>","/reply <message>","/ignore <player>","/socialspy"],"dchat.use · dchat.spy · dchat.admin"],
+["DClearLag","Removes ground clutter on a timer with countdown warnings.","lava_bucket",["/clearlag","/clearlag clear","/clearlag reload"],"dclearlag.admin"],
+["DCombat","Combat tagging prevents spawn escape and logging out mid-fight.","iron_sword",["/combat","/combat status"],"dcombat.bypass · dcombat.admin"],
+["DCommands","Per-group command whitelist, unknown-command reply, command spam limit and capital-letter fix.","command_block",["/dcommands reload","/dcommands check <player>"],"dcommands.admin"],
+["DCore","Shared foundation for the Devamy plugin suite: player data, menus and configuration.","nether_star",["/dcore","/dcore reload","/dcore version"],"dcore.admin"],
+["DCrates","Crates with configurable rewards, keys, animations and reward selection.","chest",["/crates","/crate key give <player> <key>","/crates reload"],"dcrates.use · dcrates.admin"],
+["DCurrency","A second server currency with name, symbol, commands, rewards, paying and point shop.","amethyst_shard",["/points","/points pay <player> <amount>","/points top"],"dcurrency.use · dcurrency.admin"],
+["DDeaths","Customizable death messages for PvP, mobs, lava, falls and more.","skeleton_skull",["/deaths","/deaths reload"],"ddeaths.admin"],
+["DEconomy","Balances, player payments and economy administration.","gold_ingot",["/balance","/bal","/pay <player> <amount>","/eco"],"deconomy.use · deconomy.admin"],
+["DEffects","Night vision, phantom spawns and customizable kill, death, join and trail effects.","glow_ink_sac",["/effects","/effects menu","/effects reload"],"deffects.use · deffects.admin"],
+["DEnderChests","Upgraded per-player ender chest storage.","ender_chest",["/enderchest","/ec","/enderchest reload"],"denderchests.use · denderchests.admin"],
+["DExtras","Small server utilities, each independently switchable.","redstone",["/extras","/extras reload"],"dextras.use · dextras.admin"],
+["DGames","Casino games and chat games in one plugin.","rabbit_foot",["/games","/games menu","/games reload"],"dgames.use · dgames.admin"],
+["DGuard","Protects operator status, dangerous commands, wildcard permissions, items and server security.","shield",["/dguard","/dguard check <player>","/dguard reload"],"dguard.admin"],
+["DHolograms","Floating text at spawn using vanilla text displays.","armor_stand",["/dholograms","/dholograms create <name>","/dholograms edit <name>","/dholograms reload"],"dholograms.use · dholograms.admin"],
+["DHomes","Personal homes with a menu and countdown that cancels if the player moves.","red_bed",["/home","/home <name>","/sethome <name>","/delhome <name>","/homes"],"dhomes.use · dhomes.admin"],
+["DKeyAll","Gives every online player a crate key on a wall-clock schedule.","tripwire_hook",["/keyall","/keyall give","/keyall reload"],"dkeyall.admin"],
+["DKits","Rank kits with preview, cooldowns and a free starter kit on first join.","diamond_chestplate",["/kit","/kit <name>","/kits","/kit preview <name>"],"dkits.use · dkits.admin"],
+["DLinks","Help and info screens, clickable links, link menu and custom commands from settings.yml.","book",["/links","/help","/website","/discord"],"dlinks.use · dlinks.admin"],
+["DLootDrops","Scheduled sky airdrops, loot tables, locator compass and in-game editor.","barrel",["/lootdrop","/lootdrop start","/lootdrop editor","/lootdrop reload"],"dlootdrops.use · dlootdrops.admin"],
+["DMobToggle","Per-player switch that keeps hostile or selected mobs away.","rotten_flesh",["/mobtoggle","/mobtoggle hostile","/mobtoggle reload"],"dmobtoggle.use · dmobtoggle.admin"],
+["DNpcs","Packet NPCs with skins, actions and hologram anchors for DHolograms.","player_head",["/dnpcs","/dnpcs create <name>","/dnpcs edit <name>","/dnpcs remove <name>"],"dnpcs.admin"],
+["DOrders","Buy orders where players pay up front for wanted items and others fulfil them.","paper",["/orders","/orders create","/orders history"],"dorders.use · dorders.admin"],
+["DReports","Player reports with a staff review queue.","writable_book",["/report <player> <reason>","/reports","/reports reload"],"dreports.use · dreports.staff"],
+["DRollbacks","Backs up player inventories and allows staff to restore or export them as a shulker.","clock",["/rollback <player>","/rollback history <player>","/rollback restore <id>"],"drollbacks.staff"],
+["DRtp","Random teleport with a pre-warmed destination pool, duel queue, menus and cooldowns.","ender_pearl",["/rtp","/rtp world <world>","/rtp reload"],"drtp.use · drtp.bypass.cooldown"],
+["DRules","Rule books in a menu, with each rule configured as a plain config line.","knowledge_book",["/rules","/rules reload"],"drules.use · drules.admin"],
+["DSell","Item prices, drop-in sell chest, sell history and category sell multipliers.","hopper",["/sell","/sell all","/sell hand","/sell reload"],"dsell.use · dsell.admin"],
+["DSettings","One menu for every per-player switch in the Devamy suite.","comparator",["/settings","/settings reload"],"dsettings.use · dsettings.admin"],
+["DShop","Server shop with configurable categories, goods and a buy confirmation screen.","emerald",["/shop","/shop reload"],"dshop.use · dshop.admin"],
+["DSpawn","Spawn island safe zone, PvP ring and /spawn.","compass",["/spawn","/setspawn","/spawn reload"],"dspawn.use · dspawn.admin"],
+["DSpawners","Virtual spawners generate loot into their own storage.","spawner",["/spawners","/spawner give <player> <type>","/spawners reload"],"dspawners.use · dspawners.admin"],
+["DStaff","Staff commands and punishments including bans, kicks, warns, voice mutes, gamemode, fly and inventory tools.","iron_helmet",["/ban <player> <reason>","/kick <player> <reason>","/warn <player> <reason>","/history <player>","/staff"],"dstaff.staff · dstaff.admin"],
+["DStats","Player statistics and leaderboards.","experience_bottle",["/stats","/stats <player>","/top"],"dstats.use · dstats.admin"],
+["DTags","Chat and tab tags that players can equip behind their names.","name_tag",["/tags","/tag <name>","/tags reload"],"dtags.use · dtags.admin"],
+["DTeam","Teams with invites, alliances, scoreboards, member menus, team homes, chat and friendly-fire protection.","banner",["/team","/team create <name>","/team invite <player>","/team home","/team chat"],"dteam.use · dteam.admin"],
+["DTools","Special tools: 3x3 mining, tree felling, sponge, rocket, bucket, smelting pickaxe, harvest hoe and magnet.","netherite_pickaxe",["/tools","/tools give <player> <tool>"],"dtools.use · dtools.admin"],
+["DTpa","Teleport requests with confirmation menus and countdowns that cancel if the player moves.","ender_pearl",["/tpa <player>","/tpaccept","/tpdeny","/tpatoggle"],"dtpa.use · dtpa.admin"],
+["DVote","Voting with built-in Votifier receiver, vote site menu, rewards, vote party, reminders and Discord feed.","diamond",["/vote","/votes","/vote top","/vote reload"],"dvote.use · dvote.admin"],
+["DWarps","Player-made public warps with browse menu, ratings and movement-cancelled countdowns.","lodestone",["/warp <name>","/warps","/setwarp <name>","/delwarp <name>"],"dwarps.use · dwarps.admin"],
+["DWipe","Clears season balances, points, statistics and keys with a backup first, through menu or command.","tnt",["/dwipe","/dwipe backup","/dwipe confirm"],"dwipe.admin"]
 ];
 
-const iconUrl = id => "https://blockrender.dev/render/item/" + id + ".png?size=512";
-
-function safeImageFallback(img,id){
-  img.onerror = () => {
-    if(!img.dataset.fallback){
-      img.dataset.fallback = "1";
-      img.src = "https://assets.mcasset.cloud/1.21.4/assets/minecraft/textures/item/" + id + ".png";
-    } else {
-      img.style.display = "none";
-    }
-  };
+function itemUrl(item){return itemBase+item+".png?size=128"}
+function createPluginCard(plugin){
+ const [name,description,item]=plugin;
+ const card=document.createElement("article");
+ card.className="plugin-card";
+ card.tabIndex=0;
+ card.innerHTML=`<div class="plugin-card-top"><img src="${itemUrl(item)}" alt="" onerror="this.style.opacity='.25'"><h3>${name}</h3></div><p>${description}</p><small>View plugin details ↗</small>`;
+ card.addEventListener("click",()=>openPlugin(name));
+ card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPlugin(name)}});
+ return card;
 }
-
-function renderPlugins(list){
-  const grid = document.getElementById("pluginGrid");
-  grid.innerHTML = "";
-  list.forEach(plugin => {
-    const id = itemImages[plugin[0]] || "book";
-    const card = document.createElement("article");
-    card.className = "plugin-card";
-    card.tabIndex = 0;
-    card.innerHTML = `
-      <div class="plugin-card-top">
-        <div class="item-icon"><img src="${iconUrl(id)}" alt=""></div>
-        <h3>${plugin[0]}</h3>
-      </div>
-      <p>${plugin[1]}</p>
-      <span class="view-more">VIEW DETAILS ↗</span>
-    `;
-    const image = card.querySelector("img");
-    safeImageFallback(image,id);
-    card.addEventListener("click",()=>openPlugin(plugin));
-    card.addEventListener("keydown",e=>{if(e.key==="Enter")openPlugin(plugin)});
-    grid.appendChild(card);
-  });
-  document.getElementById("pluginCount").textContent = list.length + " PLUGINS";
-  document.getElementById("emptyState").style.display = list.length ? "none" : "block";
+function renderPlugins(target,query=""){
+ const grid=document.getElementById(target);
+ grid.innerHTML="";
+ const filtered=plugins.filter(p=>(p[0]+" "+p[1]).toLowerCase().includes(query.toLowerCase()));
+ filtered.forEach(p=>grid.appendChild(createPluginCard(p)));
+ if(!filtered.length)grid.innerHTML='<div class="empty">No plugins found. Try another search.</div>';
+ if(target==="pluginGrid")document.getElementById("pluginCount").textContent=filtered.length+" plugins";
 }
+renderPlugins("pluginGrid");
+renderPlugins("workPluginGrid");
 
-function openPlugin(plugin){
-  const id = itemImages[plugin[0]] || "book";
-  const image = document.getElementById("modalIcon");
-  image.src = iconUrl(id);
-  image.style.display = "block";
-  safeImageFallback(image,id);
-  document.getElementById("modalTitle").textContent = plugin[0];
-  document.getElementById("modalDescription").textContent = plugin[1];
-  document.getElementById("modalCommands").textContent = plugin[2];
-  document.getElementById("modalPermissions").textContent = plugin[3];
-  document.getElementById("pluginModal").classList.add("open");
-  document.body.style.overflow = "hidden";
+document.getElementById("pluginSearch").addEventListener("input",e=>renderPlugins("pluginGrid",e.target.value));
+
+function openPlugin(name){
+ const p=plugins.find(x=>x[0]===name);
+ if(!p)return;
+ document.getElementById("modalName").textContent=p[0];
+ document.getElementById("modalIcon").src=itemUrl(p[2]);
+ document.getElementById("modalDescription").textContent=p[1];
+ const commandBox=document.getElementById("modalCommands");
+ commandBox.innerHTML="";
+ p[3].forEach(command=>{
+   const code=document.createElement("code");
+   code.textContent=command;
+   commandBox.appendChild(code);
+ });
+ document.getElementById("pluginModal").classList.add("open");
+ document.body.style.overflow="hidden";
 }
-
 function closeModal(){
-  document.getElementById("pluginModal").classList.remove("open");
-  document.body.style.overflow = "";
+ document.getElementById("pluginModal").classList.remove("open");
+ document.body.style.overflow="";
 }
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
-renderPlugins(plugins);
-
-document.getElementById("pluginSearch").addEventListener("input",e=>{
-  const q = e.target.value.toLowerCase().trim();
-  renderPlugins(plugins.filter(p=>p.join(" ").toLowerCase().includes(q)));
-});
-
-document.getElementById("headerSearch").addEventListener("click",()=>{
-  showPage("plugins");
-  setTimeout(()=>document.getElementById("pluginSearch").focus(),100);
-});
-
-document.getElementById("modalClose").addEventListener("click",closeModal);
-document.getElementById("modalDone").addEventListener("click",closeModal);
-document.getElementById("pluginModal").addEventListener("click",e=>{
-  if(e.target.id==="pluginModal")closeModal();
-});
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape")closeModal();
-});
-
-function showPage(name){
-  const valid = ["home","plugins","work","discord"];
-  if(!valid.includes(name))name="home";
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.getElementById("page-"+name).classList.add("active");
-  document.querySelectorAll(".nav-link").forEach(a=>{
-    a.classList.toggle("active",a.dataset.page===name);
-  });
-  history.replaceState(null,"","#"+name);
-  closeModal();
-  window.scrollTo({top:0,behavior:"instant"});
-  document.getElementById("navMenu")?.classList.remove("open");
+function navigate(page){
+ const valid=["home","plugins","work","connect"];
+ if(!valid.includes(page))page="home";
+ document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+ document.getElementById("page-"+page).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(btn=>btn.classList.toggle("active",btn.dataset.page===page));
+ document.getElementById("nav").classList.remove("open");
+ history.replaceState(null,"","#"+page);
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-
-document.querySelectorAll("[data-page]").forEach(link=>{
-  link.addEventListener("click",e=>{
-    e.preventDefault();
-    showPage(link.dataset.page);
-  });
+document.querySelectorAll(".nav button").forEach(btn=>btn.addEventListener("click",()=>navigate(btn.dataset.page)));
+document.querySelectorAll('a[href="#home"],a[href="#plugins"],a[href="#work"],a[href="#connect"]').forEach(link=>{
+ link.addEventListener("click",e=>{
+  const page=link.getAttribute("href").slice(1);
+  if(["home","plugins","work","connect"].includes(page)){e.preventDefault();navigate(page)}
+ });
 });
-
-function loadPageFromHash(){
-  const name = location.hash.replace("#","").split("?")[0] || "home";
-  showPage(name);
+function goToSearch(){
+ navigate("plugins");
+ setTimeout(()=>document.getElementById("pluginSearch").focus(),250);
 }
-window.addEventListener("hashchange",loadPageFromHash);
-loadPageFromHash();
-
-document.getElementById("copyDiscord").addEventListener("click",async()=>{
-  const btn = document.getElementById("copyDiscord");
-  try{
-    await navigator.clipboard.writeText(".resurect.");
-    btn.textContent = "Copied";
-    setTimeout(()=>btn.textContent="Copy username",1600);
-  }catch{
-    btn.textContent = ".resurect.";
-  }
+document.querySelectorAll(".work-tab").forEach(tab=>{
+ tab.addEventListener("click",()=>{
+  document.querySelectorAll(".work-tab").forEach(t=>t.classList.toggle("active",t===tab));
+  document.querySelectorAll(".work-view").forEach(v=>v.classList.remove("active"));
+  document.getElementById("work-"+tab.dataset.work).classList.add("active");
+ });
 });
-
-const rotatingItems = ["diamond_pickaxe","nether_star","ender_pearl","iron_sword","compass","emerald","redstone"];
-let rotatingIndex = 0;
-const rotatingImage = document.getElementById("rotatingItem");
+function copyText(value){
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(value).then(showToast).catch(()=>fallbackCopy(value));
+ }else fallbackCopy(value);
+}
+function fallbackCopy(value){
+ const el=document.createElement("textarea");
+ el.value=value;document.body.appendChild(el);el.select();document.execCommand("copy");el.remove();showToast();
+}
+function showToast(){
+ const toast=document.getElementById("toast");
+ toast.classList.add("show");
+ setTimeout(()=>toast.classList.remove("show"),1800);
+}
+const madeItems=["nether_star","diamond_sword","emerald","enchanted_golden_apple","ender_pearl","totem_of_undying","beacon","diamond"];
+let madeIndex=0;
 setInterval(()=>{
-  rotatingIndex = (rotatingIndex+1)%rotatingItems.length;
-  rotatingImage.style.opacity = "0";
-  rotatingImage.style.transform = "translateY(5px)";
-  setTimeout(()=>{
-    rotatingImage.src = iconUrl(rotatingItems[rotatingIndex]);
-    rotatingImage.style.opacity = "1";
-    rotatingImage.style.transform = "translateY(0)";
-  },220);
-},2400);
+ const image=document.getElementById("madeItem");
+ image.style.opacity="0";
+ image.style.transform="translateY(5px) scale(.85)";
+ setTimeout(()=>{
+  madeIndex=(madeIndex+1)%madeItems.length;
+  image.src=itemUrl(madeItems[madeIndex]);
+  image.style.opacity="1";
+  image.style.transform="translateY(0) scale(1)";
+ },230);
+},2200);
+const initialPage=location.hash.replace("#","");
+if(["home","plugins","work","connect"].includes(initialPage))navigate(initialPage);
 </script>
 </body>
 </html>
