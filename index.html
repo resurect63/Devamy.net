@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +7,7 @@
 <meta name="theme-color" content="#10110f">
 <meta name="description" content="Devamy — Minecraft plugins, development projects and server experience.">
 <title>Devamy</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
@@ -78,6 +80,8 @@ main{min-height:75vh}
 .home-bottom p{color:var(--muted);line-height:1.8;margin:0}
 .made-line{display:flex;align-items:center;gap:12px;margin-top:30px;color:#a5a69f;font-size:13px}
 .made-line img{width:35px;height:35px;object-fit:contain;image-rendering:pixelated;transition:opacity .25s,transform .25s}
+
+.eyebrow{font-size:10px;color:var(--green-soft);font-weight:700;letter-spacing:1.5px}
 
 .page-intro{padding:105px 0 58px;max-width:850px}
 .page-title{font-size:clamp(54px,7vw,82px);margin:0 0 22px}
@@ -289,7 +293,7 @@ main{min-height:75vh}
 
         <div class="made-line">
           <span>Made with</span>
-          <img id="rotatingItem" src="https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/diamond_pickaxe.png" alt="Minecraft item">
+          <img id="rotatingItem" data-item="diamond_pickaxe" alt="Minecraft item">
           <span>and attention to detail.</span>
         </div>
       </div>
@@ -394,7 +398,7 @@ main{min-height:75vh}
 
         <article class="project-card">
           <div class="project-art">
-            <img src="https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/ender_chest.png" alt="NodeDrop icon" loading="lazy">
+            <img data-item="ender_chest" alt="NodeDrop icon" loading="lazy">
             <span class="project-number">01</span>
           </div>
 
@@ -417,7 +421,7 @@ main{min-height:75vh}
 
         <article class="project-card">
           <div class="project-art">
-            <img src="https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/diamond_helmet.png" alt="ImperialLauncher icon" loading="lazy">
+            <img data-item="diamond_helmet" alt="ImperialLauncher icon" loading="lazy">
             <span class="project-number">02</span>
           </div>
 
@@ -440,7 +444,7 @@ main{min-height:75vh}
 
         <article class="project-card">
           <div class="project-art">
-            <img src="https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/compass_00.png" alt="MineDex icon" loading="lazy">
+            <img data-item="compass" alt="MineDex icon" loading="lazy">
             <span class="project-number">03</span>
           </div>
 
@@ -478,7 +482,7 @@ main{min-height:75vh}
         <article class="server-card">
           <div class="server-top">
             <div class="server-icon">
-              <img src="https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/iron_pickaxe.png" alt="NightCraft icon">
+              <img data-item="iron_pickaxe" alt="NightCraft icon">
             </div>
             <span class="status available">Available</span>
           </div>
@@ -492,7 +496,7 @@ main{min-height:75vh}
         <article class="server-card">
           <div class="server-top">
             <div class="server-icon">
-              <img src="https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/command_block.png" alt="MT Craft icon">
+              <img data-item="command_block" alt="MT Craft icon">
             </div>
             <span class="status inactive">Inactive</span>
           </div>
@@ -506,7 +510,7 @@ main{min-height:75vh}
         <article class="server-card">
           <div class="server-top">
             <div class="server-icon">
-              <img src="https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/diamond_sword.png" alt="LionCraft icon">
+              <img data-item="diamond_sword" alt="LionCraft icon">
             </div>
             <span class="status inactive">Inactive</span>
           </div>
@@ -520,7 +524,7 @@ main{min-height:75vh}
         <article class="server-card">
           <div class="server-top">
             <div class="server-icon">
-              <img src="https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/nether_star.png" alt="UniverseGame icon">
+              <img data-item="nether_star" alt="UniverseGame icon">
             </div>
             <span class="status inactive">Inactive</span>
           </div>
@@ -534,7 +538,7 @@ main{min-height:75vh}
         <article class="server-card">
           <div class="server-top">
             <div class="server-icon">
-              <img src="https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/diamond_chestplate.png" alt="VantaMC icon">
+              <img data-item="diamond_chestplate" alt="VantaMC icon">
             </div>
             <span class="status available">Available</span>
           </div>
@@ -680,7 +684,7 @@ const itemImages = {
   "DNpcs":"player_head",
   "DOrders":"paper",
   "DReports":"writable_book",
-  "DRollbacks":"clock_00",
+  "DRollbacks":"clock",
   "DRtp":"ender_pearl",
   "DRules":"knowledge_book",
   "DSell":"hopper",
@@ -699,8 +703,54 @@ const itemImages = {
   "DWipe":"tnt"
 };
 
+/* Minecraft item and block image sources */
+const assetBase = "https://mcasset.cloud/1.21.4/assets/minecraft/textures/";
+
+const itemAliases = {
+  compass_00: "compass",
+  clock_00: "clock"
+};
+
+function iconUrls(id) {
+  const name = itemAliases[id] || id;
+
+  return [
+    assetBase + "item/" + name + ".png",
+    assetBase + "block/" + name + ".png",
+    "https://blockrender.dev/render/item/" + name + ".png?size=512",
+    assetBase + "item/book.png"
+  ];
+}
+
+function safeImageFallback(img,id) {
+  if (!img) return;
+
+  const urls = [...new Set(iconUrls(id))];
+  let index = 0;
+
+  img.onerror = function () {
+    index++;
+
+    if (index < urls.length) {
+      img.src = urls[index];
+    } else {
+      img.style.display = "none";
+    }
+  };
+
+  img.style.display = "block";
+  img.src = urls[index];
+}
+
+const iconUrl = id => iconUrls(id)[0];
+
+/* Load all fixed images */
+document.querySelectorAll("[data-item]").forEach(img => {
+  safeImageFallback(img,img.dataset.item);
+});
+
 const plugins = [
-["DAfkZone","Wand-defined AFK zones that reward players with points for staying inside them.","/afk [zone]\n/afkzone wand\n/afkzone pos1\n/afkzone pos2\n/afkzone create <name>\n/afkzone remove <name>\n/afkzone list\n/afkzone info <name>\n/afkzone tp <name>\n/afkzone settp\n/afkzone menu\n/afkzone commands <zone>\n/afkzone reload","dafkzone.use, dafkzone.earn, dafkzone.bypass.iplimit, dafkzone.admin"],
+["DAfkZone","Wand-defined AFK zones that reward players with points for staying inside them.","/afk [zone]\n/afkzone wand\n/afkzone pos1\n/afkzone pos2\n/afkzone create <name>\n/afkzone remove <name>\n/afkzone list\n/afkzone info <name>\n/afkzone tp <name>\n/afkzone settp\n/afkzone menu\n/afkzone commands <zone>","dafkzone.use, dafkzone.earn, dafkzone.bypass.iplimit, dafkzone.admin"],
 ["DAnnounce","Join, welcome, quit and kill broadcasts with configurable messages.","/dannounce reload\n/dannounce test","dannounce.admin"],
 ["DAntiVPN","VPN, proxy and country checks for incoming players.","/antivpn reload\n/antivpn check <player>","dantivpn.admin"],
 ["DAuction","Player-to-player auction house with history and offline item returns.","/auction\n/auction sell <price>\n/auction history","dauction.use, dauction.admin"],
@@ -748,19 +798,6 @@ const plugins = [
 ["DWipe","Resets season balances, points, stats and keys, with a backup first.","/dwipe\n/dwipe preview\n/dwipe confirm","dwipe.admin"]
 ];
 
-const iconUrl = id => "https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/" + id + ".png";
-
-function safeImageFallback(img,id){
-  img.onerror = () => {
-    if(!img.dataset.fallback){
-      img.dataset.fallback = "1";
-      img.src = "https://blockrender.dev/render/item/" + id + ".png?size=512";
-    }else{
-      img.style.display = "none";
-    }
-  };
-}
-
 function renderPlugins(list,targetGrid,countTarget,emptyTarget){
   const grid = document.getElementById(targetGrid);
   grid.innerHTML = "";
@@ -775,7 +812,7 @@ function renderPlugins(list,targetGrid,countTarget,emptyTarget){
     card.innerHTML = `
       <div class="plugin-card-top">
         <div class="item-icon">
-          <img src="${iconUrl(id)}" alt="">
+          <img alt="">
         </div>
         <h3>${plugin[0]}</h3>
       </div>
@@ -805,8 +842,6 @@ function openPlugin(plugin){
   const id = itemImages[plugin[0]] || "book";
   const image = document.getElementById("modalIcon");
 
-  image.src = iconUrl(id);
-  image.style.display = "block";
   safeImageFallback(image,id);
 
   document.getElementById("modalTitle").textContent = plugin[0];
@@ -934,12 +969,13 @@ document.getElementById("copyDiscord").addEventListener("click",async()=>{
   }
 });
 
+/* Home rotating Minecraft items */
 const rotatingItems = [
   "diamond_pickaxe",
   "nether_star",
   "ender_pearl",
   "iron_sword",
-  "compass_00",
+  "compass",
   "emerald",
   "redstone"
 ];
@@ -954,19 +990,12 @@ setInterval(()=>{
   rotatingImage.style.transform = "translateY(5px)";
 
   setTimeout(()=>{
-    rotatingImage.src = iconUrl(rotatingItems[rotatingIndex]);
+    safeImageFallback(rotatingImage,rotatingItems[rotatingIndex]);
     rotatingImage.style.opacity = "1";
     rotatingImage.style.transform = "translateY(0)";
   },220);
 },2400);
 
-document.querySelectorAll(".server-icon img").forEach(img=>{
-  safeImageFallback(img,img.alt.toLowerCase().includes("nightcraft") ? "iron_pickaxe" :
-    img.alt.toLowerCase().includes("mt craft") ? "command_block" :
-    img.alt.toLowerCase().includes("lioncraft") ? "diamond_sword" :
-    img.alt.toLowerCase().includes("universegame") ? "nether_star" :
-    "diamond_chestplate");
-});
 </script>
 
 </body>
