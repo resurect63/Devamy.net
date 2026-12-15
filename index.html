@@ -9,6 +9,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://project-crafting.github.io">
 <link rel="preconnect" href="https://mcasset.cloud">
 <link rel="preconnect" href="https://www.google.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
@@ -706,13 +707,14 @@ const itemImages = {
 };
 
 /*
- * Image loader:
- * - Reuses already loaded images.
- * - Tries the correct Minecraft texture folder first.
- * - Uses a fallback only if the first image fails.
- * - Avoids repeatedly requesting the same texture.
+ * Minecraft image loader
+ * Primary: direct item texture API
+ * Secondary: MC Assets texture CDN
+ * Last fallback: vanilla book icon
  */
-const assetBase = "https://mcasset.cloud/1.21.4/assets/minecraft/textures/";
+
+const textureAPI = "https://project-crafting.github.io/minecraft-auto-updated-textures-api";
+const assetBase = "https://mcasset.cloud/1.21.4/assets/minecraft/textures";
 
 const blockItems = new Set([
   "ender_chest",
@@ -720,79 +722,97 @@ const blockItems = new Set([
   "barrel",
   "spawner",
   "command_block",
-  "armor_stand",
   "hopper",
   "red_bed",
   "white_banner",
-  "player_head",
   "skeleton_skull"
 ]);
+
+const itemAliases = {
+  "clock": "clock_00",
+  "compass": "compass_00"
+};
 
 const imageCache = new Map();
 
 function iconUrls(id) {
-  const name = id || "book";
-  const firstFolder = blockItems.has(name) ? "block/" : "item/";
-  const secondFolder = firstFolder === "block/" ? "item/" : "block/";
+  const name = itemAliases[id] || id || "book";
 
-  return [
-    assetBase + firstFolder + name + ".png",
-    assetBase + secondFolder + name + ".png",
-    "https://blockrender.dev/render/item/" + name + ".png?size=256",
-    assetBase + "item/book.png"
+  const urls = [
+    `${textureAPI}/items/${name}.png`,
+    `${assetBase}/item/${name}.png`,
+    `${assetBase}/block/${name}.png`
   ];
+
+  if (name === "clock_00") {
+    urls.push(`${assetBase}/item/clock_00.png`);
+  }
+
+  if (name === "compass_00") {
+    urls.push(`${assetBase}/item/compass_00.png`);
+  }
+
+  if (name !== "book") {
+    urls.push(`${textureAPI}/items/book.png`);
+    urls.push(`${assetBase}/item/book.png`);
+  }
+
+  return [...new Set(urls)];
 }
 
-function safeImageFallback(img,id) {
+function safeImageFallback(img, id) {
   if (!img) return;
 
   const name = id || "book";
 
-  if (imageCache.has(name)) {
-    const cached = imageCache.get(name);
-
-    if (cached.loaded) {
-      img.src = cached.src;
-      img.style.display = "block";
-      return;
-    }
-  }
-
-  const urls = [...new Set(iconUrls(name))];
-  let index = 0;
-
   img.decoding = "async";
   img.loading = "eager";
+  img.referrerPolicy = "no-referrer";
   img.style.display = "block";
+
+  const cached = imageCache.get(name);
+
+  if (cached) {
+    img.onerror = null;
+    img.onload = null;
+    img.src = cached;
+    return;
+  }
+
+  const urls = iconUrls(name);
+  let index = 0;
+
+  img.onerror = function () {
+    tryNext();
+  };
+
+  img.onload = function () {
+    if (img.naturalWidth > 0) {
+      imageCache.set(name, img.src);
+      img.dataset.loadedItem = name;
+    }
+  };
 
   function tryNext() {
     if (index >= urls.length) {
       img.style.display = "none";
+      console.warn("Could not load Minecraft icon:", name);
       return;
     }
 
     img.src = urls[index++];
   }
 
-  img.onerror = tryNext;
-
-  img.onload = function () {
-    imageCache.set(name,{
-      src:img.src,
-      loaded:true
-    });
-  };
-
   tryNext();
 }
 
-/* Server logos: website favicon first, Minecraft icon as fallback. */
+/* Server logos: unchanged. */
 function loadServerLogo(img) {
   const domain = img.dataset.serverLogo;
   const fallbackItem = img.dataset.fallbackItem || "book";
 
   if (!domain) {
-    safeImageFallback(img,fallbackItem);
+    safeImageFallback(img, fallbackItem);
     return;
   }
 
@@ -810,7 +830,7 @@ function loadServerLogo(img) {
   function tryLogo() {
     if (current >= logoSources.length) {
       img.classList.remove("site-logo");
-      safeImageFallback(img,fallbackItem);
+      safeImageFallback(img, fallbackItem);
       return;
     }
 
@@ -831,9 +851,9 @@ function loadServerLogo(img) {
   tryLogo();
 }
 
-/* Load all Minecraft item images. */
+/* Load static Minecraft item images. */
 document.querySelectorAll("img[data-item]").forEach(img => {
-  safeImageFallback(img,img.dataset.item);
+  safeImageFallback(img, img.dataset.item);
 });
 
 /* Load the two server website logos. */
