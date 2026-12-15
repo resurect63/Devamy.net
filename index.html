@@ -132,7 +132,7 @@ main{min-height:75vh}
 .status.inactive{color:#a4a59d;background:#292a26}
 .server-card h3{font-family:var(--serif);font-size:29px;font-weight:400;margin:0 0 9px}
 .server-role{font-size:14px;color:var(--green-soft);margin:0 0 18px}
-.server-ip{font-size:12px;letter-spacing:1px;color:#92938c;overflow-wrap:anywhere;margin:0 0 22px}
+.server-ip{font-size:12px;letter-spacing:1px;color:#92938c;overflow-wrap:anywhere;margin:0 0 22px;text-transform:lowercase}
 .server-link{display:inline-flex;gap:10px;color:var(--green);font-size:13px;font-weight:700}
 
 .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -453,20 +453,20 @@ main{min-height:75vh}
           </div>
           <h3>NightCraft</h3>
           <p class="server-role">Role: Trial Development</p>
-          <p class="server-ip">PLAY.NIGHTCRAFT.IR</p>
+          <p class="server-ip">play.nightcraft.ir</p>
           <a class="server-link" href="https://nightcraft.ir/" target="_blank" rel="noopener">Website <span>↗</span></a>
         </article>
 
         <article class="server-card">
           <div class="server-top">
             <div class="server-icon">
-              <img data-item="command_block" alt="MT Craft icon">
+              <img data-item="emerald" alt="MT Craft icon">
             </div>
             <span class="status inactive">Inactive</span>
           </div>
           <h3>MT Craft</h3>
           <p class="server-role">Role: Development</p>
-          <p class="server-ip">MT-CRAFT.NET</p>
+          <p class="server-ip">mt-craft.net</p>
           <a class="server-link" href="https://mt-craft.net/" target="_blank" rel="noopener">Server address <span>↗</span></a>
         </article>
 
@@ -479,8 +479,8 @@ main{min-height:75vh}
           </div>
           <h3>LionCraft</h3>
           <p class="server-role">Role: Senior Admin</p>
-          <p class="server-ip">PLAY.LINECRAFT.COM</p>
-          <a class="server-link" href="https://play.linecraft.com/" target="_blank" rel="noopener">Server address <span>↗</span></a>
+          <p class="server-ip">play.lioncraft.com</p>
+          <a class="server-link" href="https://play.lioncraft.com/" target="_blank" rel="noopener">Server address <span>↗</span></a>
         </article>
 
         <article class="server-card">
@@ -492,7 +492,7 @@ main{min-height:75vh}
           </div>
           <h3>UniverseGame</h3>
           <p class="server-role">Role: Manager</p>
-          <p class="server-ip">PLAY.UNIVERSEGAME.IR</p>
+          <p class="server-ip">play.universegame.ir</p>
           <a class="server-link" href="https://play.universegame.ir/" target="_blank" rel="noopener">Server address <span>↗</span></a>
         </article>
 
@@ -505,7 +505,7 @@ main{min-height:75vh}
           </div>
           <h3>VantaMC</h3>
           <p class="server-role">Role: Assistant</p>
-          <p class="server-ip">VANTA-MC.COM</p>
+          <p class="server-ip">vanta-mc.com</p>
           <a class="server-link" href="https://vanta-mc.com/" target="_blank" rel="noopener">Website <span>↗</span></a>
         </article>
       </div>
@@ -787,53 +787,53 @@ document.querySelectorAll("img[data-item]").forEach(img => {
 document.querySelectorAll("img[data-server-logo]").forEach(loadServerLogo);
 
 const plugins = [
-["Daegis","A modular Minecraft network moderation and security system connecting Paper and Velocity through shared MariaDB storage. Includes centralized punishment requests, violation tracking, internal punishment processing and optional AI moderation. Automatic AI detection and punishments require real-world testing.","/daegis info\n/daegis punish <player> <rule>\n/daegis unmute <player>\n/daegis unban <player>\n/daegis unbanip <player>\n/daegis unmuteip <player>\n/daegis reload","daegis.staff, daegis.admin"],
-["DAfkZone","Wand-defined AFK zones that reward players with points for staying inside them.","/afk [zone]\n/afkzone wand\n/afkzone pos1\n/afkzone pos2\n/afkzone create <name>\n/afkzone remove <name>\n/afkzone list\n/afkzone info <name>\n/afkzone tp <name>\n/afkzone settp\n/afkzone menu\n/afkzone commands <zone>","dafkzone.use, dafkzone.earn, dafkzone.bypass.iplimit, dafkzone.admin"],
-["DAnnounce","Join, welcome, quit and kill broadcasts with configurable messages.","/dannounce reload\n/dannounce test","dannounce.admin"],
-["DAntiVPN","VPN, proxy and country checks for incoming players.","/antivpn reload\n/antivpn check <player>","dantivpn.admin"],
-["DAuction","Player-to-player auction house with history and offline item returns.","/auction\n/auction sell <price>\n/auction history","dauction.use, dauction.admin"],
-["DBounty","Players can place and claim bounties on other players.","/bounty <player> <amount>\n/bounty top","dbounty.use, dbounty.admin"],
-["DChat","Private messages, replies, receive toggle, ignore lists, social spy and chat mutes.","/msg <player> <message>\n/reply <message>\n/ignore <player>","dchat.use, dchat.admin"],
-["DClearLag","Removes ground clutter on a timer with configurable countdown warnings.","/clearlag\n/clearlag reload","dclearlag.admin"],
-["DCombat","Combat tagging prevents players from escaping spawn or logging out mid-fight.","/combat status\n/combat reload","dcombat.bypass, dcombat.admin"],
-["DCommands","Per-group command whitelist, unknown-command replies, spam limits and capitalization fixes.","/dcommands reload\n/dcommands check <player>","dcommands.admin"],
-["DCore","Shared foundation for the Devamy plugin suite: player data, menus and configuration.","/dcore reload\n/dcore info","dcore.admin"],
-["DCrates","Configurable crates with keys, rewards, previews and opening animations.","/crates\n/crates key <player> <crate>\n/crates reload","dcrates.use, dcrates.admin"],
-["DCurrency","A second server currency with custom name, symbol, rewards, payments and point shop.","/points\n/points pay <player> <amount>\n/points shop","dcurrency.use, dcurrency.admin"],
-["DDeaths","Custom server death messages for PvP, mobs, lava, falls and other causes.","/ddeaths reload","ddeaths.admin"],
-["DEconomy","Player balances, payments and economy administration.","/balance\n/pay <player> <amount>\n/economy","deconomy.use, deconomy.admin"],
-["DEffects","Night vision, phantom controls and customizable kill, death, join and trail effects.","/effects\n/effects reload","deffects.use, deffects.admin"],
-["DEnderChests","Upgraded personal ender chest storage with configurable access.","/enderchest\n/ec","denderchests.use, denderchests.admin"],
-["DExtras","A collection of small server utilities, each independently switchable.","/dextras\n/dextras reload","dextras.admin"],
-["DGames","Casino games and chat games combined in one plugin.","/games\n/games reload","dgames.use, dgames.admin"],
-["DGuard","Protects operator status, dangerous commands, permissions and item exploits.","/dguard reload\n/dguard check <player>","dguard.admin"],
-["DHolograms","Floating text at spawn using vanilla text displays.","/dholograms\n/dholograms reload","dholograms.admin"],
-["DHomes","Personal homes with menus and movement-cancelled teleport countdowns.","/home\n/home set <name>\n/home delete <name>\n/homes","dhomes.use, dhomes.admin"],
-["DKeyAll","Gives every online player a crate key on a wall-clock schedule.","/keyall\n/keyall reload","dkeyall.admin"],
-["DKits","Rank kits with previews, cooldowns and a free starter kit on first join.","/kit\n/kit <name>\n/kits","dkits.use, dkits.admin"],
-["DLinks","Help screens, clickable links, link menus and custom commands from settings.","/links\n/help","dlinks.use, dlinks.admin"],
-["DLootDrops","Scheduled sky airdrops, loot tables, locator compass and in-game editor.","/lootdrop\n/lootdrop reload","dlootdrops.use, dlootdrops.admin"],
-["DMobToggle","Per-player switch to keep hostile or selected mobs away.","/mobtoggle\n/mobtoggle reload","dmobtoggle.use, dmobtoggle.admin"],
-["DNpcs","Packet NPCs with skins, actions and hologram anchors for DHolograms.","/dnpcs create <name>\n/dnpcs remove <name>\n/dnpcs reload","dnpcs.admin"],
-["DOrders","Buy orders where players pay upfront for wanted items and others fulfill them.","/orders\n/orders create\n/orders history","dorders.use, dorders.admin"],
-["DReports","Player reports with a staff review queue.","/report <player> <reason>\n/reports","dreports.use, dreports.staff"],
-["DRollbacks","Backs up player inventories and lets staff restore or export them as shulkers.","/rollback <player>\n/rollback history <player>","drollbacks.admin"],
-["DRtp","Random teleport with pre-warmed destinations, menus, duel queue and cooldowns.","/rtp\n/rtp reload","drtp.use, drtp.admin"],
-["DRules","Rule books in a menu, with each rule configured as a plain config line.","/rules\n/drules reload","drules.use, drules.admin"],
-["DSell","Item prices, drop-in sell chest, sell history and category multipliers.","/sell\n/sell all\n/sell hand","dsell.use, dsell.admin"],
-["DSettings","One menu for every per-player switch in the Devamy suite.","/settings\n/dsettings reload","dsettings.use, dsettings.admin"],
-["DShop","Server shop with configurable categories, goods and buy confirmation screens.","/shop\n/shop reload","dshop.use, dshop.admin"],
-["DSpawn","Spawn island safe zone, PvP ring and spawn teleport.","/spawn\n/setspawn\n/dspawn reload","dspawn.use, dspawn.admin"],
-["DSpawners","Virtual spawners generate loot into their own storage.","/spawners\n/spawner info","dspawners.use, dspawners.admin"],
-["DStaff","Staff commands and punishments including bans, kicks, warns, mutes and inventory tools.","/ban <player>\n/kick <player>\n/warn <player>\n/invsee <player>","dstaff.use, dstaff.admin"],
-["DStats","Player statistics and leaderboards.","/stats\n/stats <player>\n/topstats","dstats.use, dstats.admin"],
-["DTags","Chat and tab tags that players can equip behind their names.","/tags\n/tag <name>","dtags.use, dtags.admin"],
-["DTeam","Teams with invites, alliances, scores, member menus, team homes and team chat.","/team\n/team invite <player>\n/team home\n/team chat","dteam.use, dteam.admin"],
-["DTools","Special tools including 3x3 mining, tree felling, sponge, rocket, smelting and magnet.","/dtools\n/dtools give <player> <tool>","dtools.use, dtools.admin"],
-["DTpa","Teleport requests with confirmation menus and movement-cancelled countdowns.","/tpa <player>\n/tpaccept\n/tpdeny","dtpa.use, dtpa.admin"],
-["DVote","Voting with Votifier receiver, vote sites, rewards, vote party and reminders.","/vote\n/votetop\n/voteparty","dvote.use, dvote.admin"],
-["DWarps","Player-made public warps with browse menu, ratings and teleport countdowns.","/warp\n/warps\n/warp create <name>","dwarps.use, dwarps.admin"],
-["DWipe","Resets season balances, points, stats and keys, with a backup first.","/dwipe\n/dwipe preview\n/dwipe confirm","dwipe.admin"]
+["Daegis","Keep your Minecraft network safe with one moderation system for Paper and Velocity. Manage punishments, track violations and keep everything connected through a shared database. AI moderation features are also available.","/daegis info\n/daegis punish <player> <rule>\n/daegis unmute <player>\n/daegis unban <player>\n/daegis unbanip <player>\n/daegis unmuteip <player>\n/daegis reload","daegis.staff, daegis.admin"],
+["DAfkZone","Create AFK zones where players can chill and earn points just by hanging around.","/afk [zone]\n/afkzone wand\n/afkzone pos1\n/afkzone pos2\n/afkzone create <name>\n/afkzone remove <name>\n/afkzone list\n/afkzone info <name>\n/afkzone tp <name>\n/afkzone settp\n/afkzone menu\n/afkzone commands <zone>","dafkzone.use, dafkzone.earn, dafkzone.bypass.iplimit, dafkzone.admin"],
+["DAnnounce","Make your server feel more alive with custom join, quit, welcome and kill messages.","/dannounce reload\n/dannounce test","dannounce.admin"],
+["DAntiVPN","Keep unwanted VPN and proxy connections away with player and country checks.","/antivpn reload\n/antivpn check <player>","dantivpn.admin"],
+["DAuction","Let players buy and sell items with a handy auction house, plus history and offline item returns.","/auction\n/auction sell <price>\n/auction history","dauction.use, dauction.admin"],
+["DBounty","Put a bounty on players and give others a reason to hunt them down.","/bounty <player> <amount>\n/bounty top","dbounty.use, dbounty.admin"],
+["DChat","Give players everything they need to chat privately, reply, ignore users and let staff keep an eye on chat.","/msg <player> <message>\n/reply <message>\n/ignore <player>","dchat.use, dchat.admin"],
+["DClearLag","Keep your server tidy by clearing dropped items on a timer with custom warning messages.","/clearlag\n/clearlag reload","dclearlag.admin"],
+["DCombat","Stop players from escaping fights with combat tagging that can block teleporting and combat logging.","/combat status\n/combat reload","dcombat.bypass, dcombat.admin"],
+["DCommands","Choose which commands each group can use and keep command spam and messy input under control.","/dcommands reload\n/dcommands check <player>","dcommands.admin"],
+["DCore","The main foundation behind the Devamy plugins, handling shared player data, menus and configuration.","/dcore reload\n/dcore info","dcore.admin"],
+["DCrates","Set up your own crates with custom keys, rewards, previews and opening animations.","/crates\n/crates key <player> <crate>\n/crates reload","dcrates.use, dcrates.admin"],
+["DCurrency","Add another currency to your server with custom names, payments, rewards and a point shop.","/points\n/points pay <player> <amount>\n/points shop","dcurrency.use, dcurrency.admin"],
+["DDeaths","Give your server its own style with custom death messages for PvP, mobs, lava, falls and more.","/ddeaths reload","ddeaths.admin"],
+["DEconomy","Handle player balances, payments and economy management without the hassle.","/balance\n/pay <player> <amount>\n/economy","deconomy.use, deconomy.admin"],
+["DEffects","Let players use fun effects like night vision, trails and custom kill, death and join effects.","/effects\n/effects reload","deffects.use, deffects.admin"],
+["DEnderChests","Give players upgraded personal ender chests with access settings you can customize.","/enderchest\n/ec","denderchests.use, denderchests.admin"],
+["DExtras","A bunch of useful little server features that you can turn on or off whenever you want.","/dextras\n/dextras reload","dextras.admin"],
+["DGames","Bring some fun to chat with casino games and quick chat games in one plugin.","/games\n/games reload","dgames.use, dgames.admin"],
+["DGuard","Add extra protection against risky commands, permission changes, OP abuse and item exploits.","/dguard reload\n/dguard check <player>","dguard.admin"],
+["DHolograms","Create floating text around your server using clean vanilla text displays.","/dholograms\n/dholograms reload","dholograms.admin"],
+["DHomes","Let players save their favorite places and teleport back with a simple menu and countdown.","/home\n/home set <name>\n/home delete <name>\n/homes","dhomes.use, dhomes.admin"],
+["DKeyAll","Give every online player a crate key automatically on a schedule you choose.","/keyall\n/keyall reload","dkeyall.admin"],
+["DKits","Set up kits for different ranks, add previews and cooldowns, and give new players a starter kit.","/kit\n/kit <name>\n/kits","dkits.use, dkits.admin"],
+["DLinks","Make useful links and help pages easy to find with clickable menus and custom commands.","/links\n/help","dlinks.use, dlinks.admin"],
+["DLootDrops","Run exciting airdrop events with custom loot, a locator compass and an in game editor.","/lootdrop\n/lootdrop reload","dlootdrops.use, dlootdrops.admin"],
+["DMobToggle","Give players control over hostile or selected mobs around them.","/mobtoggle\n/mobtoggle reload","dmobtoggle.use, dmobtoggle.admin"],
+["DNpcs","Create packet based NPCs with skins, actions and hologram support.","/dnpcs create <name>\n/dnpcs remove <name>\n/dnpcs reload","dnpcs.admin"],
+["DOrders","Let players create buy orders, pay upfront and get the items they are looking for from other players.","/orders\n/orders create\n/orders history","dorders.use, dorders.admin"],
+["DReports","Make player reports easier to manage with a queue for your staff team.","/report <player> <reason>\n/reports","dreports.use, dreports.staff"],
+["DRollbacks","Back up player inventories and let staff restore them or export them into shulkers.","/rollback <player>\n/rollback history <player>","drollbacks.admin"],
+["DRtp","Send players to random locations with preloaded destinations, menus, a duel queue and cooldowns.","/rtp\n/rtp reload","drtp.use, drtp.admin"],
+["DRules","Put your server rules into a simple menu so players can check them whenever they need.","/rules\n/drules reload","drules.use, drules.admin"],
+["DSell","Let players sell items easily with sell chests, item prices, history and category multipliers.","/sell\n/sell all\n/sell hand","dsell.use, dsell.admin"],
+["DSettings","Give players one simple menu to manage their personal settings across the Devamy plugins.","/settings\n/dsettings reload","dsettings.use, dsettings.admin"],
+["DShop","Build your own server shop with custom categories, items and buy confirmation screens.","/shop\n/shop reload","dshop.use, dshop.admin"],
+["DSpawn","Set up your spawn area with a safe zone, PvP ring and easy teleport access.","/spawn\n/setspawn\n/dspawn reload","dspawn.use, dspawn.admin"],
+["DSpawners","Use virtual spawners that generate loot directly into their own storage.","/spawners\n/spawner info","dspawners.use, dspawners.admin"],
+["DStaff","Give your staff team the tools they need for punishments, player checks and inventory management.","/ban <player>\n/kick <player>\n/warn <player>\n/invsee <player>","dstaff.use, dstaff.admin"],
+["DStats","Check player stats and see who's at the top of your server leaderboards.","/stats\n/stats <player>\n/topstats","dstats.use, dstats.admin"],
+["DTags","Let players pick their favorite chat and tab tags to show off next to their names.","/tags\n/tag <name>","dtags.use, dtags.admin"],
+["DTeam","Create teams, invite friends, make alliances, set team homes and chat with your members.","/team\n/team invite <player>\n/team home\n/team chat","dteam.use, dteam.admin"],
+["DTools","Give players special tools for 3x3 mining, tree cutting, smelting, magnets and more.","/dtools\n/dtools give <player> <tool>","dtools.use, dtools.admin"],
+["DTpa","Make it easy for players to teleport to each other with requests and simple confirmation menus.","/tpa <player>\n/tpaccept\n/tpdeny","dtpa.use, dtpa.admin"],
+["DVote","Reward players for voting with vote sites, Votifier support, vote parties and reminders.","/vote\n/votetop\n/voteparty","dvote.use, dvote.admin"],
+["DWarps","Let players create public warps, browse locations, leave ratings and visit places easily.","/warp\n/warps\n/warp create <name>","dwarps.use, dwarps.admin"],
+["DWipe","Reset season balances, points, stats and keys safely with a backup and confirmation step.","/dwipe\n/dwipe preview\n/dwipe confirm","dwipe.admin"]
 ];
 
 function renderPlugins(list,targetGrid,countTarget,emptyTarget) {
