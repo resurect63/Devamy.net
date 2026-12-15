@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,6 +9,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://mcasset.cloud">
+<link rel="preconnect" href="https://www.google.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
@@ -124,6 +125,7 @@ main{min-height:75vh}
 .server-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:23px}
 .server-icon{width:70px;height:70px;background:#24251f;border-radius:4px;display:grid;place-items:center;overflow:hidden}
 .server-icon img{width:51px;height:51px;object-fit:contain;image-rendering:pixelated}
+.server-icon img.site-logo{width:100%;height:100%;object-fit:contain;padding:7px;image-rendering:auto}
 .status{font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:7px 10px;border-radius:3px}
 .status.available{color:#d8f99b;background:#303c25}
 .status.inactive{color:#a4a59d;background:#292a26}
@@ -398,7 +400,7 @@ main{min-height:75vh}
 
         <article class="project-card">
           <div class="project-art">
-            <img data-item="ender_chest" alt="NodeDrop icon" loading="lazy">
+            <img data-item="ender_chest" alt="NodeDrop icon" decoding="async">
             <span class="project-number">01</span>
           </div>
 
@@ -421,7 +423,7 @@ main{min-height:75vh}
 
         <article class="project-card">
           <div class="project-art">
-            <img data-item="diamond_helmet" alt="ImperialLauncher icon" loading="lazy">
+            <img data-item="diamond_helmet" alt="ImperialLauncher icon" decoding="async">
             <span class="project-number">02</span>
           </div>
 
@@ -444,7 +446,7 @@ main{min-height:75vh}
 
         <article class="project-card">
           <div class="project-art">
-            <img data-item="compass" alt="MineDex icon" loading="lazy">
+            <img data-item="compass" alt="MineDex icon" decoding="async">
             <span class="project-number">03</span>
           </div>
 
@@ -482,7 +484,7 @@ main{min-height:75vh}
         <article class="server-card">
           <div class="server-top">
             <div class="server-icon">
-              <img data-item="iron_pickaxe" alt="NightCraft icon">
+              <img data-server-logo="nightcraft.ir" data-fallback-item="iron_pickaxe" alt="NightCraft logo">
             </div>
             <span class="status available">Available</span>
           </div>
@@ -538,7 +540,7 @@ main{min-height:75vh}
         <article class="server-card">
           <div class="server-top">
             <div class="server-icon">
-              <img data-item="diamond_chestplate" alt="VantaMC icon">
+              <img data-server-logo="vanta-mc.com" data-fallback-item="diamond_chestplate" alt="VantaMC logo">
             </div>
             <span class="status available">Available</span>
           </div>
@@ -703,21 +705,40 @@ const itemImages = {
   "DWipe":"tnt"
 };
 
-/* Minecraft item and block image sources */
+/*
+ * Image loader:
+ * - Reuses already loaded images.
+ * - Tries the correct Minecraft texture folder first.
+ * - Uses a fallback only if the first image fails.
+ * - Avoids repeatedly requesting the same texture.
+ */
 const assetBase = "https://mcasset.cloud/1.21.4/assets/minecraft/textures/";
 
-const itemAliases = {
-  compass_00: "compass",
-  clock_00: "clock"
-};
+const blockItems = new Set([
+  "ender_chest",
+  "chest",
+  "barrel",
+  "spawner",
+  "command_block",
+  "armor_stand",
+  "hopper",
+  "red_bed",
+  "white_banner",
+  "player_head",
+  "skeleton_skull"
+]);
+
+const imageCache = new Map();
 
 function iconUrls(id) {
-  const name = itemAliases[id] || id;
+  const name = id || "book";
+  const firstFolder = blockItems.has(name) ? "block/" : "item/";
+  const secondFolder = firstFolder === "block/" ? "item/" : "block/";
 
   return [
-    assetBase + "item/" + name + ".png",
-    assetBase + "block/" + name + ".png",
-    "https://blockrender.dev/render/item/" + name + ".png?size=512",
+    assetBase + firstFolder + name + ".png",
+    assetBase + secondFolder + name + ".png",
+    "https://blockrender.dev/render/item/" + name + ".png?size=256",
     assetBase + "item/book.png"
   ];
 }
@@ -725,29 +746,98 @@ function iconUrls(id) {
 function safeImageFallback(img,id) {
   if (!img) return;
 
-  const urls = [...new Set(iconUrls(id))];
+  const name = id || "book";
+
+  if (imageCache.has(name)) {
+    const cached = imageCache.get(name);
+
+    if (cached.loaded) {
+      img.src = cached.src;
+      img.style.display = "block";
+      return;
+    }
+  }
+
+  const urls = [...new Set(iconUrls(name))];
   let index = 0;
 
-  img.onerror = function () {
-    index++;
+  img.decoding = "async";
+  img.loading = "eager";
+  img.style.display = "block";
 
-    if (index < urls.length) {
-      img.src = urls[index];
-    } else {
+  function tryNext() {
+    if (index >= urls.length) {
       img.style.display = "none";
+      return;
     }
+
+    img.src = urls[index++];
+  }
+
+  img.onerror = tryNext;
+
+  img.onload = function () {
+    imageCache.set(name,{
+      src:img.src,
+      loaded:true
+    });
   };
 
-  img.style.display = "block";
-  img.src = urls[index];
+  tryNext();
 }
 
-const iconUrl = id => iconUrls(id)[0];
+/* Server logos: website favicon first, Minecraft icon as fallback. */
+function loadServerLogo(img) {
+  const domain = img.dataset.serverLogo;
+  const fallbackItem = img.dataset.fallbackItem || "book";
 
-/* Load all fixed images */
-document.querySelectorAll("[data-item]").forEach(img => {
+  if (!domain) {
+    safeImageFallback(img,fallbackItem);
+    return;
+  }
+
+  const logoSources = [
+    "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(domain) + "&sz=128",
+    "https://" + domain + "/favicon.ico",
+    "https://" + domain + "/favicon.png"
+  ];
+
+  let current = 0;
+  img.classList.add("site-logo");
+  img.loading = "eager";
+  img.decoding = "async";
+
+  function tryLogo() {
+    if (current >= logoSources.length) {
+      img.classList.remove("site-logo");
+      safeImageFallback(img,fallbackItem);
+      return;
+    }
+
+    img.src = logoSources[current++];
+  }
+
+  img.onerror = tryLogo;
+
+  img.onload = function () {
+    if (img.naturalWidth <= 16 && current < logoSources.length) {
+      tryLogo();
+      return;
+    }
+
+    img.classList.add("site-logo");
+  };
+
+  tryLogo();
+}
+
+/* Load all Minecraft item images. */
+document.querySelectorAll("img[data-item]").forEach(img => {
   safeImageFallback(img,img.dataset.item);
 });
+
+/* Load the two server website logos. */
+document.querySelectorAll("img[data-server-logo]").forEach(loadServerLogo);
 
 const plugins = [
 ["DAfkZone","Wand-defined AFK zones that reward players with points for staying inside them.","/afk [zone]\n/afkzone wand\n/afkzone pos1\n/afkzone pos2\n/afkzone create <name>\n/afkzone remove <name>\n/afkzone list\n/afkzone info <name>\n/afkzone tp <name>\n/afkzone settp\n/afkzone menu\n/afkzone commands <zone>","dafkzone.use, dafkzone.earn, dafkzone.bypass.iplimit, dafkzone.admin"],
@@ -812,7 +902,7 @@ function renderPlugins(list,targetGrid,countTarget,emptyTarget){
     card.innerHTML = `
       <div class="plugin-card-top">
         <div class="item-icon">
-          <img alt="">
+          <img alt="" decoding="async">
         </div>
         <h3>${plugin[0]}</h3>
       </div>
