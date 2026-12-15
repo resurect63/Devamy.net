@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,8 +10,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://project-crafting.github.io">
 <link rel="preconnect" href="https://mcasset.cloud">
+<link rel="preconnect" href="https://project-crafting.github.io">
 <link rel="preconnect" href="https://www.google.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 
@@ -401,7 +402,7 @@ main{min-height:75vh}
 
         <article class="project-card">
           <div class="project-art">
-            <img data-item="ender_chest" alt="NodeDrop icon" decoding="async">
+            <img data-item="book" alt="NodeDrop icon" decoding="async">
             <span class="project-number">01</span>
           </div>
 
@@ -424,7 +425,7 @@ main{min-height:75vh}
 
         <article class="project-card">
           <div class="project-art">
-            <img data-item="diamond_helmet" alt="ImperialLauncher icon" decoding="async">
+            <img data-item="book" alt="ImperialLauncher icon" decoding="async">
             <span class="project-number">02</span>
           </div>
 
@@ -447,7 +448,7 @@ main{min-height:75vh}
 
         <article class="project-card">
           <div class="project-art">
-            <img data-item="compass" alt="MineDex icon" decoding="async">
+            <img data-item="book" alt="MineDex icon" decoding="async">
             <span class="project-number">03</span>
           </div>
 
@@ -499,7 +500,7 @@ main{min-height:75vh}
         <article class="server-card">
           <div class="server-top">
             <div class="server-icon">
-              <img data-item="command_block" alt="MT Craft icon">
+              <img data-server-logo="mt-craft.net" data-fallback-item="command_block" alt="MT Craft logo">
             </div>
             <span class="status inactive">Inactive</span>
           </div>
@@ -513,7 +514,7 @@ main{min-height:75vh}
         <article class="server-card">
           <div class="server-top">
             <div class="server-icon">
-              <img data-item="diamond_sword" alt="LionCraft icon">
+              <img data-server-logo="play.linecraft.com" data-fallback-item="diamond_sword" alt="LionCraft logo">
             </div>
             <span class="status inactive">Inactive</span>
           </div>
@@ -527,7 +528,7 @@ main{min-height:75vh}
         <article class="server-card">
           <div class="server-top">
             <div class="server-icon">
-              <img data-item="nether_star" alt="UniverseGame icon">
+              <img data-server-logo="play.universegame.ir" data-fallback-item="nether_star" alt="UniverseGame logo">
             </div>
             <span class="status inactive">Inactive</span>
           </div>
@@ -707,14 +708,14 @@ const itemImages = {
 };
 
 /*
- * Minecraft image loader
- * Primary: direct item texture API
- * Secondary: MC Assets texture CDN
- * Last fallback: vanilla book icon
+ * Minecraft image sources:
+ * 1. Project Crafting texture API
+ * 2. MCAsset item texture
+ * 3. MCAsset block texture
+ * 4. Book fallback
  */
-
-const textureAPI = "https://project-crafting.github.io/minecraft-auto-updated-textures-api";
-const assetBase = "https://mcasset.cloud/1.21.4/assets/minecraft/textures";
+const assetBase = "https://mcasset.cloud/1.21.4/assets/minecraft/textures/";
+const textureApiBase = "https://project-crafting.github.io/minecraft-auto-updated-textures-api/items/";
 
 const blockItems = new Set([
   "ender_chest",
@@ -725,50 +726,28 @@ const blockItems = new Set([
   "hopper",
   "red_bed",
   "white_banner",
+  "player_head",
   "skeleton_skull"
 ]);
-
-const itemAliases = {
-  "clock": "clock_00",
-  "compass": "compass_00"
-};
 
 const imageCache = new Map();
 
 function iconUrls(id) {
-  const name = itemAliases[id] || id || "book";
+  const name = id || "book";
 
-  const urls = [
-    `${textureAPI}/items/${name}.png`,
-    `${assetBase}/item/${name}.png`,
-    `${assetBase}/block/${name}.png`
+  return [
+    textureApiBase + encodeURIComponent(name) + ".png",
+    assetBase + "item/" + name + ".png",
+    assetBase + "block/" + name + ".png",
+    textureApiBase + "book.png",
+    assetBase + "item/book.png"
   ];
-
-  if (name === "clock_00") {
-    urls.push(`${assetBase}/item/clock_00.png`);
-  }
-
-  if (name === "compass_00") {
-    urls.push(`${assetBase}/item/compass_00.png`);
-  }
-
-  if (name !== "book") {
-    urls.push(`${textureAPI}/items/book.png`);
-    urls.push(`${assetBase}/item/book.png`);
-  }
-
-  return [...new Set(urls)];
 }
 
-function safeImageFallback(img, id) {
+function safeImageFallback(img,id,priority=false) {
   if (!img) return;
 
   const name = id || "book";
-
-  img.decoding = "async";
-  img.loading = "eager";
-  img.referrerPolicy = "no-referrer";
-  img.style.display = "block";
 
   const cached = imageCache.get(name);
 
@@ -776,61 +755,69 @@ function safeImageFallback(img, id) {
     img.onerror = null;
     img.onload = null;
     img.src = cached;
+    img.style.display = "block";
     return;
   }
 
-  const urls = iconUrls(name);
+  const urls = [...new Set(iconUrls(name))];
   let index = 0;
 
-  img.onerror = function () {
-    tryNext();
-  };
-
-  img.onload = function () {
-    if (img.naturalWidth > 0) {
-      imageCache.set(name, img.src);
-      img.dataset.loadedItem = name;
-    }
-  };
+  img.decoding = "async";
+  img.loading = priority ? "eager" : "lazy";
+  img.fetchPriority = priority ? "high" : "auto";
+  img.style.display = "block";
 
   function tryNext() {
     if (index >= urls.length) {
+      img.onerror = null;
+      img.onload = null;
       img.style.display = "none";
-      console.warn("Could not load Minecraft icon:", name);
       return;
     }
 
     img.src = urls[index++];
   }
 
+  img.onerror = function() {
+    tryNext();
+  };
+
+  img.onload = function() {
+    imageCache.set(name,img.currentSrc || img.src);
+    img.onerror = null;
+  };
+
   tryNext();
 }
 
-/* Server logos: unchanged. */
+/* Server logos: official website favicon first, Minecraft icon as fallback. */
 function loadServerLogo(img) {
   const domain = img.dataset.serverLogo;
   const fallbackItem = img.dataset.fallbackItem || "book";
 
   if (!domain) {
-    safeImageFallback(img, fallbackItem);
+    safeImageFallback(img,fallbackItem);
     return;
   }
 
   const logoSources = [
     "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(domain) + "&sz=128",
     "https://" + domain + "/favicon.ico",
-    "https://" + domain + "/favicon.png"
+    "https://" + domain + "/favicon.png",
+    "https://" + domain + "/apple-touch-icon.png"
   ];
 
   let current = 0;
+
   img.classList.add("site-logo");
   img.loading = "eager";
+  img.fetchPriority = "high";
   img.decoding = "async";
 
   function tryLogo() {
     if (current >= logoSources.length) {
       img.classList.remove("site-logo");
-      safeImageFallback(img, fallbackItem);
+      safeImageFallback(img,fallbackItem);
       return;
     }
 
@@ -839,7 +826,7 @@ function loadServerLogo(img) {
 
   img.onerror = tryLogo;
 
-  img.onload = function () {
+  img.onload = function() {
     if (img.naturalWidth <= 16 && current < logoSources.length) {
       tryLogo();
       return;
@@ -853,10 +840,10 @@ function loadServerLogo(img) {
 
 /* Load static Minecraft item images. */
 document.querySelectorAll("img[data-item]").forEach(img => {
-  safeImageFallback(img, img.dataset.item);
+  safeImageFallback(img,img.dataset.item);
 });
 
-/* Load the two server website logos. */
+/* Load website logos for all five servers. */
 document.querySelectorAll("img[data-server-logo]").forEach(loadServerLogo);
 
 const plugins = [
@@ -930,7 +917,12 @@ function renderPlugins(list,targetGrid,countTarget,emptyTarget){
       <span class="view-more">VIEW DETAILS ↗</span>
     `;
 
-    safeImageFallback(card.querySelector("img"),id);
+    /* DAFkZone icon gets high loading priority. */
+    safeImageFallback(
+      card.querySelector("img"),
+      id,
+      plugin[0] === "DAfkZone"
+    );
 
     card.addEventListener("click",()=>openPlugin(plugin));
 
@@ -952,7 +944,7 @@ function openPlugin(plugin){
   const id = itemImages[plugin[0]] || "book";
   const image = document.getElementById("modalIcon");
 
-  safeImageFallback(image,id);
+  safeImageFallback(image,id,plugin[0] === "DAfkZone");
 
   document.getElementById("modalTitle").textContent = plugin[0];
   document.getElementById("modalDescription").textContent = plugin[1];
