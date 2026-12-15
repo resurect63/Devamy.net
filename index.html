@@ -656,6 +656,9 @@ const assetBase = "https://mcasset.cloud/1.21.4/assets/minecraft/textures/";
 const textureApiBase = "https://project-crafting.github.io/minecraft-auto-updated-textures-api/items/";
 const imageCache = new Map();
 
+const DAEGIS_ICON =
+  "https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/shield.png";
+
 function iconUrls(id) {
   const name = id || "book";
   return [
@@ -707,6 +710,29 @@ function safeImageFallback(img,id) {
   };
 
   img.src = urls[index++];
+}
+
+function loadPluginIcon(img, pluginName, fallbackItem) {
+  if (!img) return;
+
+  if (pluginName === "Daegis") {
+    img.onerror = function() {
+      img.onerror = null;
+      safeImageFallback(img, "book");
+    };
+
+    img.onload = function() {
+      img.style.display = "block";
+    };
+
+    img.src = DAEGIS_ICON;
+    img.style.display = "block";
+    img.loading = "eager";
+    img.decoding = "async";
+    return;
+  }
+
+  safeImageFallback(img, fallbackItem);
 }
 
 /* Server logos: website favicon first, Minecraft icon as fallback. */
@@ -832,7 +858,7 @@ function renderPlugins(list,targetGrid,countTarget,emptyTarget) {
       <span class="view-more">VIEW DETAILS ↗</span>
     `;
 
-    safeImageFallback(card.querySelector("img"),id);
+    loadPluginIcon(card.querySelector("img"), plugin[0], id);
 
     card.addEventListener("click",()=>openPlugin(plugin));
 
@@ -854,7 +880,7 @@ function openPlugin(plugin) {
   const id = itemImages[plugin[0]] || "book";
   const image = document.getElementById("modalIcon");
 
-  safeImageFallback(image,id);
+  loadPluginIcon(image, plugin[0], id);
 
   document.getElementById("modalTitle").textContent = plugin[0];
   document.getElementById("modalDescription").textContent = plugin[1];
